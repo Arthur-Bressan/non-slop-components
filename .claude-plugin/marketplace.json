@@ -1,0 +1,13 @@
+{
+  "name": "non-slop-components",
+  "owner": {
+    "name": "Arthur Bressan"
+  },
+  "plugins": [
+    {
+      "name": "non-slop-components",
+      "source": "./",
+      "description": "Curated catalog of real UI components plus a skill that teaches coding agents when to use each one, so interfaces stop looking AI-generated."
+    }
+  ]
+}

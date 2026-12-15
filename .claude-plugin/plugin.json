@@ -1,0 +1,10 @@
+{
+  "name": "non-slop-components",
+  "description": "Curated catalog of real UI components plus a skill that teaches coding agents when to use each one, so interfaces stop looking AI-generated.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Arthur Bressan"
+  },
+  "license": "MIT",
+  "keywords": ["ui", "components", "design-system", "anti-slop", "claude-code", "codex"]
+}

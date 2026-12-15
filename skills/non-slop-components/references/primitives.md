@@ -1,0 +1,73 @@
+# Primitives and foundation
+
+The layer under the components. Choosing here is an architecture decision,
+not a component decision: it decides focus management, overlay behavior, and
+keyboard handling for the whole app. Pick one foundation and write it down in
+the project's `DESIGN.md`.
+
+- **[Base UI](https://base-ui.com/)** — unstyled, accessible React primitives
+  from the creators of Radix and MUI; the layer under coss ui.
+  Use: building a design system from zero with full visual control, or
+  alongside coss ui.
+  Responsive: no layout opinions included — every breakpoint behavior
+  above is your CSS to write and test.
+  Avoid: expecting styled components; you bring all the CSS, which is the
+  point and the cost.
+- **[Dice UI](https://diceui.com)** — accessible, shadcn-compatible
+  primitives beyond the standard set: kanban, tables, editors, combobox,
+  tags, sortable.
+  Use: admin panels and dashboards, where the standard set runs out.
+  Avoid: storefronts and marketing pages; data chrome is not decoration.
+  Responsive: dashboard primitives are desktop-shaped by default; decide
+  the mobile table/kanban behavior (stacked cards, snap columns) before
+  adopting, not after the first phone review.
+- **[mapcn](https://www.mapcn.dev/)** — a map component in the shadcn style.
+  Use: delivery areas, store locators, service coverage — anywhere a map is
+  information, not backdrop.
+  Responsive: fixed height per range (never 100vh of map on mobile), one-
+  finger scroll must not get trapped by the map, and pins/labels stay
+  tappable at 390 px.
+  Avoid: decorative maps behind text; they fail the blur test and the
+  contrast check at once.
+
+## Responsive behavior is yours to define
+
+Unstyled primitives ship behavior and accessibility — focus, keyboard,
+dismissal — not layout. Nothing about them decides what happens at 390 px;
+that decision is yours, per component, before coding:
+
+- **Dialog → bottom sheet on mobile.** A centered modal with margins on a
+  phone wastes the thumb zone and fights the keyboard. Sheet with a grab
+  handle on mobile, centered dialog on desktop, same primitive underneath.
+- **Popover / dropdown menu → drawer or sheet on mobile.** Anchored
+  floating panels clip at viewport edges and their rows are usually under
+  44 px. On mobile the same choices open as a sheet with full-width rows.
+- **Combobox / select → full-screen on mobile** when the list is long or
+  searchable; the keyboard plus a floating list leaves no room to see
+  results.
+- **Table → stacked cards or deliberate horizontal scroll** with a sticky
+  first column on mobile. Crushing columns until text wraps per-word is
+  not a responsive table.
+- **Kanban / sortable → one column with horizontal snap scroll** on mobile,
+  drag handles sized for fingers, and a non-drag way to move items (menu
+  action) — drag alone excludes too many hands.
+
+## Tokens are part of the foundation
+
+Whatever the library, the project owns its tokens and every copied component
+is re-tokenized against them:
+
+- **Signal color** with one job: action, state, or the single focal element.
+  If everything is signal-colored, nothing is.
+- **Measured contrast pairs**, checked, not assumed: text on signal color,
+  text on surface, decorative-only pairs labeled as such. A pair around
+  2.3:1 is decoration; body text needs WCAG AA on its real background.
+- **Nested radius** `r = R − P` (inner radius = outer radius − padding),
+  only where corners actually nest.
+- **Line-height by role** as a starting scale: body 1.5, subtitle 1.25,
+  small title 1.0, display 0.9.
+- **Shadow tinted** toward the brand/surface color, never flat gray on a
+  colored surface.
+
+Write these into the project's `DESIGN.md` (start from `assets/DESIGN.template.md` bundled with this skill) once; the skill
+reads them before every screen.
