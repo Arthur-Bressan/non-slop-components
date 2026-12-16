@@ -15,13 +15,18 @@ close, plain-spoken. The customer should feel known, not processed."]
 - Display typeface: [name + license, or UNDECIDED]
 - Symbol/logo: [file path; state whether it may be redrawn — default: never]
 
+- Visual direction: [two traits and one non-goal]
+- Imagery and graphic language: [source, crop, shapes, icon treatment]
+- Density and emphasis: [what gets attention, what stays quiet]
+- Reference principles: [what to borrow as a principle, and what not to copy]
+
 ## 2. Tokens
 
 ### Color
 
 | Token | Value | Job |
 |---|---|---|
-| `--signal` | [#hex] | Action and the one focal element. Nothing else. |
+| `--signal` | [#hex] | Primary emphasis; document its role. |
 | `--ink` | [#hex] | Primary text |
 | `--surface` | [#hex] | Page/screen background |
 | `--surface-raised` | [#hex] | Cards, sheets |
@@ -33,8 +38,8 @@ Measured contrast pairs (check, don't assume — record the ratios):
 - text on signal: [x:1]
 - Decorative-only pairs (never text): [list]
 
-Rules: signal color has one job per screen. State is written in words, never
-color alone. No new color without a human decision (see Governance).
+Rules: use signal color deliberately. State is not communicated by color
+alone; document additional semantic colors when they serve the task. No new color without a human decision (see Governance).
 
 ### Typography
 
@@ -49,15 +54,16 @@ color alone. No new color without a human decision (see Governance).
 - Radius scale: [e.g. 8 / 12 / 16 / 24]. Nested radius `r = max(0, R − P)`,
   only where corners actually nest.
 - Spacing scale: [e.g. 4 / 8 / 12 / 16 / 24 / 32]
-- Shadow: tinted toward [brand color], never flat gray on color. [values]
+- Shadow: [values and purpose, or none].
 - Touch targets: minimum 44×44 px [raise the floor here if your product needs more].
 
 ## 3. Navigation
 
-- App: bottom menu/tab bar, [3–5 destinations: list them]. Primary action
-  fixed above it. Search [at the bottom / in header — decide and record].
-- Site/landing: [pattern chosen from the catalog, e.g. expanding pill].
-- Choices open in a bottom sheet with a grab handle; long forms get a screen.
+- App navigation: [choose by destinations, frequency, and input; record
+  the primary action and search position].
+- Site navigation: [pattern chosen to support priority tasks].
+- Overlays: [which choices use a menu, dialog, sheet, or dedicated screen
+  and why; add a grab handle only when dragging works].
 - Navigation never disappears inside a task flow (checkout, form, payment).
 - How navigation transforms per range is declared in Responsive behavior
   below — not improvised per screen.
@@ -87,14 +93,13 @@ Breakpoints: mobile < [640] px · tablet [640–1023] px · desktop ≥ [1024] p
 
 ## 5. Motion
 
-- Budget: 120–320 ms. Ease-out default; spring only for [sliding indicator,
+- Starting budget: 120–320 ms. Ease-out default; spring for [sliding indicator,
   sheet, confirmation bounce — name yours].
 - Motion only to confirm touch, show state change, or guide the eye.
 - Respect `prefers-reduced-motion`. Everything interruptible; animation never
   blocks the next tap.
 - Frequency of use is the brake: daily screens move least. Polish goes to
-  first use and the peak-end moment — completion gets its own screen, never a
-  silent return home.
+  first use and confirmation; document whether a new screen adds value.
 - Named vocabulary we use: [stagger 30–50 ms, origin awareness, shared
   element, skeleton instead of spinner — keep the ones you adopt].
 
@@ -111,22 +116,13 @@ Breakpoints: mobile < [640] px · tablet [640–1023] px · desktop ≥ [1024] p
 
 ## 7. Anti-slop rules
 
-Prohibitions with alternatives. Add yours as corrections repeat.
+Keep accessibility requirements separate from aesthetic defaults.
+Requirements: readable contrast, keyboard operability, reduced motion,
+and meaning that does not depend on color alone.
 
-- No eyebrow label repeating the headline. The eyebrow carries new
-  information or it goes.
-- No pulsing status dot. Write the state in words.
-- No hairline borders on everything. Separate with spacing/surface first.
-- No generic glow. One tinted shadow, or none.
-- No purple/blue gradient as identity. Flat signal color with a job.
-- No glass card as default surface. Solid tokens; glass only over imagery.
-- No emoji as icon. One icon set, one stroke weight.
-- No lone spinner. Skeleton matching the layout it replaces.
-- No hover-only detail on touch. The detail happens on press, one detail, on
-  the primary action.
-- No urgency by color alone. Urgency in words with a real deadline, or none.
-- [Project-specific rules: backgrounds allowed/forbidden, imagery rules,
-  copy tone, words we never use.]
+Project heuristics: [when to use borders, gradients, shadows, dark/light
+surfaces, imagery, and dense layouts; record the reason for exceptions].
+Avoid repetitive labels or decoration with no job, not whole styles.
 
 ## 8. Screen checklist (before delivery)
 
@@ -140,9 +136,9 @@ Prohibitions with alternatives. Add yours as corrections repeat.
 - [ ] State written in words, not only color.
 - [ ] Keyboard, page order: Tab and Shift+Tab follow reading order; focus
       visible on every stop; nothing trapped or unreachable.
-- [ ] Keyboard, modal: focus contained while open; every close path — Esc,
-      close button, backdrop, explicit action — closes it and returns
-      focus to the trigger (mark `untested` if the screen has no modal).
+- [ ] Keyboard, modal: verify forward and reverse Tab wrap at both
+      boundaries and restoration by each supported close path. Record
+      `untested` when not run and `not applicable` when no modal exists.
 - [ ] Copy checked: no invented numbers, prices, or claims.
 - [ ] Every check above carries evidence — a screenshot or a measurement —
       or is marked `untested` if it was not executed, browser or not.
