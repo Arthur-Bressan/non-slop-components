@@ -127,20 +127,23 @@ written in words, not only in color.
 
 Walk the keyboard too, in two passes:
 
-- **Page order.** Tab and Shift+Tab through the whole screen: the order
-  follows reading order; a floating element appended at the end of the DOM
-  is reached last, not where it sits visually; every icon-only control
-  carries an accessible name; focus is visible at every stop; no control
-  is unreachable.
-- **Modal containment.** When a dialog, sheet, or popover opens, focus
-  moves inside and stays contained while it is open. Then verify **every
-  way of closing it** — Esc, close button, backdrop click, explicit
-  action — separately: each one closes the overlay and returns focus to
-  its trigger. Testing one close path is not testing the modal.
-
-Page order is about the screen you landed on; containment is about the
-overlay on top of it. A screen with no dialogs owes only the first pass —
-and says so in the report.
+- **Page order.** Tab and Shift+Tab through the screen in a meaningful
+  order for the task. Check that focus is visible, all controls are
+  reachable, and icon-only controls have accessible names.
+- **Modal gate (required).** For every modal dialog or modal sheet, run
+  [the focus check](references/modal-keyboard-check.md) in each responsive
+  variant. With real key presses, verify entry into the modal, then **Tab
+  from last → first** and **Shift+Tab from first → last**. Inspect focus
+  after **each** key press; do not check only where a sequence ends.
+  Fail if focus leaves the modal or is lost, even for one key press.
+  Separately reopen and test each supported dismissal: the modal closes
+  and focus returns to its trigger or a logical fallback if it vanished.
+  A native `<dialog>`, an axe result, and a passing Esc check do not
+  substitute for the two boundary checks. Non-modal overlays do not trap
+  focus; verify their own keyboard pattern instead.
+- **Do not report a modal as passing** if any check failed or was not run.
+  Record viewport, exact keys, expected and observed focus, and the status
+  (`pass`, `fail`, or `untested`). If there is no modal, report `not applicable`.
 
 Every check here needs evidence in the report — a screenshot or a
 measurement (a width, a contrast ratio, a computed size). Any check that
