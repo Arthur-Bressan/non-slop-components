@@ -1,6 +1,13 @@
 # non-slop-components
 
-**A curated catalog of real UI components — and a skill that teaches your coding agent when to use each one — so the interface stops looking AI-generated.**
+[![skills.sh](https://skills.sh/b/Arthur-Bressan/non-slop-components)](https://skills.sh/Arthur-Bressan/non-slop-components)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**121 real UI components, each with when to use it, when to avoid it, and the responsive behavior it needs — packaged as a skill so your coding agent stops shipping interfaces that look AI-generated.**
+
+```bash
+npx skills add Arthur-Bressan/non-slop-components
+```
 
 Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. It gives the agent 120+ real, named components, libraries, navigation patterns, and references — each with when to use it, when to avoid it, the responsive behavior it needs per range (what transforms, collapses, or disappears between phone and desktop), and the license or foundation caveat that matters — plus a workflow for applying them without pasting them in unchanged.
 
