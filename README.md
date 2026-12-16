@@ -3,7 +3,8 @@
 [![skills.sh](https://skills.sh/b/Arthur-Bressan/non-slop-components)](https://skills.sh/Arthur-Bressan/non-slop-components)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**121 real UI components, each with when to use it, when to avoid it, and the responsive behavior it needs — packaged as a skill so your coding agent stops shipping interfaces that look AI-generated.**
+**Make UI components fit your project, not the other way around.**
+Give your coding agent a method for choosing components, adapting them to your brand, and deciding how they should work on mobile and desktop. Reuse what the project already has. Reach for the catalog only when there’s a gap.
 
 ```bash
 npx skills add Arthur-Bressan/non-slop-components
