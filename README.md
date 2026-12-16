@@ -54,6 +54,8 @@ The catalog lives in [`skills/non-slop-components/references/`](skills/non-slop-
 | [mockups.md](skills/non-slop-components/references/mockups.md) | Presentation mockups, with the license check each one needs |
 | [design-md-and-briefs.md](skills/non-slop-components/references/design-md-and-briefs.md) | DESIGN.md sources, taste skills, design MCPs |
 
+Entries are not all the same kind, and the kind belongs to the entry, not the file: **installable code** you paste or install, **live references** — real sites showing a pattern; look, don't paste — and **paid tiers**, where the entry says where the free part ends. One file can mix kinds — Component Gallery sits in `component-libraries.md` and is a reference index, not code. A gallery is not a library, and a reference site is not a component.
+
 Plus [the bundled `DESIGN.template.md`](skills/non-slop-components/assets/DESIGN.template.md): a blank brand harness you fill in once — tokens, navigation rules, responsive behavior per range, motion budget, anti-slop rules, and governance for what the agent may decide alone versus what needs a human. The skill reads it before touching a screen.
 
 ## The method
@@ -61,7 +63,7 @@ Plus [the bundled `DESIGN.template.md`](skills/non-slop-components/assets/DESIGN
 The catalog alone won't save a screen. The skill enforces six habits:
 
 1. **Read the project's `DESIGN.md` first.** Tokens and rules beat the agent's defaults.
-2. **Pick a named component for the need** — app navigation is not site navigation; a dashboard primitive is not a landing block.
+2. **Reuse from the project first; open the catalog only on a gap** — app navigation is not site navigation; a dashboard primitive is not a landing block.
 3. **Define the responsive behavior before coding.** What changes between ~390 px and desktop, where the primary action sits per range, what becomes a bottom sheet or drawer — decided up front, tested at 390×844 and in a short window.
 4. **Re-tokenize before use.** A copied component in your colors, radii, and type is a component. Pasted as-is, it's slop with a different name.
 5. **Motion with a budget:** 120–320 ms, only to confirm touch, show state change, or guide the eye, always respecting `prefers-reduced-motion`. Hover has no touch equivalent by default — it gets one, or it turns off.

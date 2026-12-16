@@ -62,8 +62,8 @@ is re-tokenized against them:
 - **Measured contrast pairs**, checked, not assumed: text on signal color,
   text on surface, decorative-only pairs labeled as such. A pair around
   2.3:1 is decoration; body text needs WCAG AA on its real background.
-- **Nested radius** `r = R − P` (inner radius = outer radius − padding),
-  only where corners actually nest.
+- **Nested radius** `r = max(0, R − P)` (inner radius = outer radius −
+  padding, floored at 0), only where corners actually nest.
 - **Line-height by role** as a starting scale: body 1.5, subtitle 1.25,
   small title 1.0, display 0.9.
 - **Shadow tinted** toward the brand/surface color, never flat gray on a
