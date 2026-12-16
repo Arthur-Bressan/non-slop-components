@@ -125,6 +125,13 @@ width; the desktop range checked too, not assumed; text contrast passes
 WCAG AA on the actual background (check the pair, don't assume); state is
 written in words, not only in color.
 
+Walk the keyboard too: Tab and Shift+Tab through the whole screen, and
+close whatever opens — focus returns to its trigger. The tab order follows
+reading order; a floating element appended at the end of the DOM is
+reached last, not where it sits visually; every icon-only control carries
+an accessible name; focus is visible at every stop; nothing is trapped or
+unreachable.
+
 Every check here needs evidence in the report — a screenshot or a
 measurement (a width, a contrast ratio, a computed size). Any check that
 was not executed is marked `untested`, browser or not, instead of being
