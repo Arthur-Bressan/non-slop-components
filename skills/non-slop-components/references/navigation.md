@@ -90,43 +90,33 @@ transform, don't let it happen to you:
 
 ## Site navigation — character allowed
 
-- **Morphing menu** — [primeasialeather.com](https://primeasialeather.com) —
+- **Morphing menu** — [primeasialeather.com](https://www.primeasialeather.com/) —
   the menu transforms as it opens; images change on link hover.
   Use: portfolio and brand sites where the menu is part of the show.
   Avoid: content-heavy sites where people navigate to get somewhere fast.
   Responsive: hover-driven image changes need a tap/scroll equivalent on
   touch, or the images become decoration that never changes.
-- **Bouncy bar** — [sunday.ai](https://sunday.ai) — the bar grows out of a
+- **Bouncy bar** — [sunday.ai](https://www.sunday.ai/) — the bar grows out of a
   pill with a bounce.
   Use: playful brands, product landing pages.
   Avoid: serious or regulated contexts; bounce reads as tone, not decoration.
-- **Layered drawer** — [jobyaviation.com](https://jobyaviation.com) — the
+- **Layered drawer** — [jobyaviation.com](https://www.jobyaviation.com/) — the
   menu drops in colored layers.
   Use: brands with a strong color system the layers can show off.
   Avoid: palettes that can't carry three stacked surfaces.
   Responsive: full-screen on mobile, partial panel on desktop; keep the
   layer stagger inside the motion budget at both sizes.
-- **Side push** — [inversia.com](https://inversia.com) — a side drawer that
-  pushes the whole site aside.
-  Use: editorial and studio sites.
-  Avoid: narrow viewports where the push leaves nothing readable.
-  Responsive: below ~640 px, drop the push and use a full-screen drawer —
-  pushing a 390 px page aside leaves a ribbon, not a site.
 - **Serif drawer** — [brunellocucinelli.com](https://brunellocucinelli.com) —
   side drawer set in elegant serif type.
   Use: editorial, fashion, hospitality — where typography is the identity.
   Avoid: brands whose type system is geometric sans; the drawer would lie.
-- **Diagonal slide** — [exoape.com](https://exoape.com) — the whole page
+- **Diagonal slide** — [exoape.com](https://www.exoape.com/) — the whole page
   moves diagonally to reveal the menu.
   Use: award-style portfolios and campaign pages.
   Avoid: anything with a conversion goal measured in seconds.
   Responsive: desktop-first pattern; on mobile the diagonal move eats the
   viewport — simplify to a straight slide or full-screen menu.
-- **Page drop** — [reallevate.agency](https://reallevate.agency) — the entire
-  page drops down and reveals navigation underneath.
-  Use: agency and portfolio sites; the reveal is the memorable moment.
-  Avoid: repeat-visit products; the trick wears out by the third open.
-- **Push-down drawer** — [cominvi.com.mx](https://cominvi.com.mx) — the site
+- **Push-down drawer** — [cominvi.com.mx](https://www.cominvi.com.mx/) — the site
   pushes down to reveal the menu.
   Use: landing pages with few destinations and a strong hero to return to.
   Avoid: deep information architecture.
