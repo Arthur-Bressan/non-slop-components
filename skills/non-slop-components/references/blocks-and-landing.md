@@ -45,13 +45,13 @@ decision, not a side effect:
   Avoid: the flip/pricing tricks where the audience needs to compare calmly.
   Responsive: hover image tabs need a tap or scroll equivalent on touch;
   a 3D flip on a phone is a tap target that hides the price.
-- **[Supahero](https://www.supahero.io/)** — a curated gallery of hero
+- **[Supahero](https://supahero.io/)** — a curated gallery of hero
   screenshots (500+ per community claims), now part of ScreensDesign. It is
   reference, not copy-paste.
   Use: choosing a hero structure before building one.
   Avoid: copying a hero's layout and copy shape wholesale; steal structure,
   hierarchy, and rhythm.
-- **[landing.love](https://landing.love) and [lapa.ninja](https://www.lapa.ninja)**
+- **[landing.love](https://www.landing.love/) and [lapa.ninja](https://www.lapa.ninja)**
   — landing page galleries.
   Use: reference before designing; name the principle you are taking.
   Avoid: screenshot albums with no principle attached.
@@ -101,9 +101,3 @@ the primary CTA survive at 390 px without manual rescue on every page.
   tool.
   Avoid: shipping the template's structure unchanged; that is the slop this
   catalog exists to prevent.
-- **[Framer Supply](https://framer.supply/)** — community (unofficial)
-  library of copy-paste Framer components/remixes: moving text, gradients,
-  grain/noise, patterns, particles, globes. Freemium per directories —
-  verify each component and its license before client use.
-  Use: one detail or motion moment on a Framer landing/portfolio.
-  Avoid: particle/gradient backgrounds behind text.

@@ -15,7 +15,7 @@ doesn't exist, and the text gives it away at presentation size. Check
 legibility at the size the mockup will actually be seen (feed thumbnail,
 slide, store listing), not at full PSD resolution.
 
-- **[Mockup World](https://mockupworld.co)** — a directory of mockups; the
+- **[Mockup World](https://www.mockupworld.co/)** — a directory of mockups; the
   download happens on the creator's site and the license is each creator's.
   Use: finding presentation mockups for brand and product work.
   Avoid: assuming "free" on the directory page means free for commercial

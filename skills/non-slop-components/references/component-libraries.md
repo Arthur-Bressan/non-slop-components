@@ -76,7 +76,7 @@ Counts and prices below are the projects' own claims unless marked verified.
   animated backgrounds with code meant to hand to an agent.
   Use: hero sections and marketing pages, sparingly.
   Avoid: backgrounds behind lists, prices, or body text.
-- **[Vengeance UI](https://vengenceui.com)** (spelled without the second
+- **[Vengeance UI](https://www.vengenceui.com/)** (spelled without the second
   "a") — animated React components, open source, aimed at Next.js + Tailwind
   landing pages.
   Use: fast landing/hero work.
@@ -126,7 +126,8 @@ Counts and prices below are the projects' own claims unless marked verified.
   Avoid: shipping its default palette; re-tokenize and run the gray/blur
   test.
 - **[Bklit UI](https://bklit.com/)** (docs at
-  [ui.bklit.com](https://ui.bklit.com/)) — interactive charts.
+  [bklit.com/docs](https://bklit.com/docs), formerly ui.bklit.com) —
+  interactive charts.
   Use: dashboards and admin panels.
   Avoid: marketing pages; chart chrome is not decoration.
 

@@ -45,7 +45,7 @@ The catalog lives in [`skills/non-slop-components/references/`](skills/non-slop-
 
 | File | What's in it |
 |---|---|
-| [navigation.md](skills/non-slop-components/references/navigation.md) | 19 patterns: thumb-first app navigation (bottom bar, expanding pill, bottom sheet) and site navigation with character (morphing menu, page drop, layered drawer…), each with a live site to open |
+| [navigation.md](skills/non-slop-components/references/navigation.md) | 17 patterns — thumb-first app navigation (bottom bar, expanding pill, bottom sheet) and site navigation with character (morphing menu, layered drawer, diagonal slide…); some include live examples to open |
 | [component-libraries.md](skills/non-slop-components/references/component-libraries.md) | 23 React/shadcn libraries — shadcn/ui, coss ui, Arc, Magic UI, Cult UI, Kibo UI, ReUI, Intent UI and more — with foundation and license notes |
 | [primitives.md](skills/non-slop-components/references/primitives.md) | Base UI, Dice UI, mapcn: the layer under the components |
 | [blocks-and-landing.md](skills/non-slop-components/references/blocks-and-landing.md) | Marketing blocks, hero references, landing patterns, and a Framer section with its limits stated |
