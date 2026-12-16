@@ -24,6 +24,18 @@ needs a human. If there is none, offer to start one from
 tokens you are assuming (signal color, surface, text, radius scale, type
 roles) before building, so a human can correct them in one pass.
 
+### Before choosing components: define the job and the reading order
+
+For a **new screen or redesign**, write a short brief before selecting UI:
+who uses it, in what situation, what they must accomplish, how they'll know
+it worked, and what the page should make clear first, second, and third.
+Use the request and project as evidence; label assumptions rather than
+inventing audience research or metrics. Use
+[product discovery](references/product-discovery.md) and
+[visual composition](references/visual-composition.md) if those decisions
+are not already clear. In a **local edit**, state the existing job and what
+must stay unchanged; skip the brief and reference reads when obvious.
+
 ### 2. Fill the need from the project first, the catalog on a gap
 
 Look inside the project before opening any reference file: an existing
@@ -153,7 +165,8 @@ bug.
 
 ### 7. Report per screen
 
-End UI work with a short report: component(s) chosen and from where,
+End UI work with a short report: user job and the decision it changed
+(or purpose preserved for a local edit), component(s) chosen and from where,
 responsive behavior per range (what transforms, collapses, or disappears,
 and the widths tested — screenshot or measurement as evidence, `untested`
 for any check not executed), tokens applied, motion added (what, how
