@@ -1,0 +1,31 @@
+name: Suggestion
+description: Propose a catalog entry, a skill rule change, or a process improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Curation is the product: a suggestion should name the gap it fills —
+        something the catalog does not answer, or answers measurably worse
+        than what you propose.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What you were trying to do, and where the current catalog or skill fell short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What to add or change. For a catalog entry, include the official link and the reference file it belongs in.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: The closest existing entries, and why they do not cover it.
+    validations:
+      required: false

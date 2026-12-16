@@ -4,3 +4,5 @@ node_modules/
 .env
 .env.*
 !.env.example
+# Local state of the Mimosa security-scan hook; never repository content.
+.mimosa/

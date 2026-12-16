@@ -1,0 +1,30 @@
+name: Bug report
+description: Wrong or misleading content — a dead link, an incorrect caveat, a rule that fails in practice.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Please search open issues and pull requests first —
+        if someone is already fixing it, add your evidence there instead.
+  - type: textarea
+    id: what-is-wrong
+    attributes:
+      label: What is wrong?
+      description: The file and entry affected, what it claims, and what is actually true.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: How you verified the correction (tested the site, the license terms, behavior at ~390 px). If you did not verify something, say so.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: File path and entry name, e.g. skills/non-slop-components/references/primitives.md → Some Library.
+    validations:
+      required: false

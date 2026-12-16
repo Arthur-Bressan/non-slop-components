@@ -47,3 +47,13 @@ Be direct and be kind. Critique entries and evidence, not people. No spam, no
 self-promotion disguised as a catalog entry — if it's your own library, say
 so in the PR; that doesn't disqualify it, hiding it does. Maintainers may
 remove entries whose links die or whose licenses change, without ceremony.
+
+## Project maintenance
+
+- Security vulnerabilities are reported privately, never as public issues —
+  see [SECURITY.md](SECURITY.md).
+- User-visible changes go under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+- Maintainers release with SemVer tags; the process is in [RELEASE.md](RELEASE.md).
+- CI validates the skill structure, frontmatter, JSON/YAML, local links and
+  external links on every pull request, so broken links are caught before
+  they reach the catalog.

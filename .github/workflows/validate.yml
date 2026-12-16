@@ -1,0 +1,59 @@
+# Validates repository content on pull requests and pushes to main, plus a
+# weekly drift check on the default branch.
+#
+# Minimal permissions and no secrets: safe to run on fork pull requests.
+# External link checking is a separate job with its own retry policy, so a
+# transient outage (5xx, timeouts, bot-walls) only warns — it never blocks a
+# pull request the way a confirmed dead link does.
+
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly link-rot check on the default branch.
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content:
+    name: Skill structure, frontmatter, JSON/YAML, local links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Ensure PyYAML (validator dependency)
+        run: python3 -c "import yaml" || python3 -m pip install --quiet --break-system-packages "pyyaml==6.0.4"
+      - name: Validate skill, JSON, YAML and local links
+        run: python3 .github/scripts/validate_repo.py
+
+  external-links:
+    name: External links (dead links fail, transient failures warn)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check external links
+        run: python3 .github/scripts/check_external_links.py
+
+  workflows:
+    name: Lint workflows (actionlint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Download actionlint v1.7.12 (checksum-verified)
+        run: |
+          curl -fsSL --retry 3 -o actionlint.tar.gz \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz" | sha256sum --check -
+          tar -xzf actionlint.tar.gz actionlint
+      - name: Lint all workflow files
+        run: |
+          ./actionlint -version
+          ./actionlint

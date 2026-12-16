@@ -1,0 +1,35 @@
+# Stable distribution flow: pushing a SemVer tag vX.Y.Z publishes a GitHub
+# Release whose notes are the matching CHANGELOG.md section, extracted by
+# .github/scripts/release_notes.py.
+#
+# This workflow never runs on pull requests, and tag creation is expected to
+# be restricted by the "Protect release tags" ruleset (see
+# docs/tag-protection-ruleset.md and RELEASE.md) with the repository admin as
+# the bypass actor — so only the maintainer can start a release.
+#
+# No third-party actions; the job gets only contents:write on the default
+# github.token, and only on tag pushes.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release from changelog
+    runs-on: ubuntu-latest
+    if: github.repository == 'Arthur-Bressan/non-slop-components'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Build release notes from CHANGELOG.md
+        run: python3 .github/scripts/release_notes.py "$GITHUB_REF_NAME" > release-notes.md
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
