@@ -25,21 +25,22 @@ transform, don't let it happen to you:
   that leaves a sliver of page is neither.
 - **Expanding pill / morphing menu:** on narrow screens the expansion must
   fit the viewport width with margin and keep destinations tappable
-  (≥44–48 px rows); if the expanded state needs scrolling to reach the last
+  (≥44 px rows); if the expanded state needs scrolling to reach the last
   destination, the menu has too many destinations for the pattern.
-- **Touch targets 44–48 px minimum** on every destination and on the
+- **Touch targets 44×44 px minimum** (the project's `DESIGN.md` may set a
+  higher floor) on every destination and on the
   trigger that opens the menu, in every range where touch is possible
   (tablets included).
 - **The menu never hides the primary action on mobile.** Order, confirm,
   add-to-bag stay visible and thumb-reachable with the menu closed; opening
   navigation is never a prerequisite for the screen's main job.
-- Tablet (640–1024 px) is its own decision, not a stretched phone: a
+- Tablet (640–1023 px) is its own decision, not a stretched phone: a
   collapsed icon rail or top nav usually beats a bottom bar there.
 
 ## App navigation — the thumb decides
 
 - **Bottom menu / tab bar** — main navigation at the bottom, never the top;
-  3–5 destinations, 64 px plus safe area, targets ≥48×48 px, a pill sliding
+  3–5 destinations, 64 px plus safe area, targets ≥44×44 px, a pill sliding
   behind the active item (spring, ~320 ms).
   Use: any app with a small set of top-level destinations.
   Avoid: more than five destinations (group or use search), or desktop-first
@@ -79,7 +80,7 @@ transform, don't let it happen to you:
   expands into the menu.
   Use: compact app or site headers; keep the morph inside 120–320 ms.
   Avoid: menus with many destinations; expansion becomes a wall of links.
-  Responsive: the expanded pill must fit ~390 px with margin and 44–48 px
+  Responsive: the expanded pill must fit ~390 px with margin and 44 px
   rows; on desktop it may expand wider and reveal secondary links.
 - **Named tab bar variations** — floating pill, grows into a menu (expands
   from its own button), swipe between tabs, animated icons, push-over drawer,

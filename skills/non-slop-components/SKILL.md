@@ -1,6 +1,6 @@
 ---
 name: non-slop-components
-description: Use when building or reviewing any user interface — choosing components, navigation, landing pages, dashboards, forms, responsive behavior, or motion — so the result uses real, named components re-tokenized to the project instead of generic AI-looking UI. Triggers on requests to build a screen, page, or component, pick a UI library, add animation, or fix a design that "looks like AI made it".
+description: Use when choosing, adapting, or reviewing UI components — picking a component or library, fitting it to the brand's tokens, or deciding responsive behavior per range (what transforms, collapses, or disappears between mobile and desktop) — so the result uses real, named components re-tokenized to the project instead of generic AI-looking UI. Triggers on requests to build a screen, page, or component, pick a UI library, add animation, or fix a design that "looks like AI made it".
 ---
 
 # Non-slop components
@@ -24,9 +24,14 @@ needs a human. If there is none, offer to start one from
 tokens you are assuming (signal color, surface, text, radius scale, type
 roles) before building, so a human can correct them in one pass.
 
-### 2. Choose a named component for the need
+### 2. Fill the need from the project first, the catalog on a gap
 
-Open the matching reference file and pick by need, not by novelty:
+Look inside the project before opening any reference file: an existing
+component in the repo, something the project's libraries already ship, a
+screen already built that can carry a variant. Reuse and adapt that — it
+already carries the project's tokens. Open the matching reference file
+only when there is a real gap, a need nothing in the project answers,
+and pick by need, not by novelty:
 
 - Navigation, menus, tab bars, drawers → `references/navigation.md`
   (app navigation is thumb-first; site navigation may have character — do
@@ -39,18 +44,24 @@ Open the matching reference file and pick by need, not by novelty:
 - Presentation mockups → `references/mockups.md`
 - DESIGN.md sources, taste skills, design MCPs → `references/design-md-and-briefs.md`
 
-Name what you chose and why in one line. Check the entry's caveat before
-installing anything: license, paywall boundary, and primitive foundation
-(Radix, Base UI, and React Aria do not mix in one app without a deliberate
-decision). Prefer what the project already uses over adding a second library
-for one component.
+Name what you chose (or reused) and why in one line. The kind is a
+property of the entry, not the file — an entry is installable code, a
+live reference (look, don't paste), or free core with a paid tier — and
+files mix kinds (`component-libraries.md` holds Component Gallery, which
+is a reference index, not code). Judge by the entry's own text. Check
+the entry's caveat before installing anything: license, paywall boundary,
+and primitive foundation (Radix, Base UI, and React Aria do not mix in
+one app without a deliberate decision). Never add a second library for
+one component the existing stack can carry.
 
 ### 3. Define the responsive behavior before coding
 
 Every component choice ships with its behavior per range, decided before
 code, not discovered in QA. Reference ranges unless the project declares
-its own: **mobile < 640 px, tablet 640–1024 px, desktop > 1024 px** (with
-Tailwind, `sm`/`md`/`lg` say the same thing). For each component, state:
+its own: **mobile < 640 px, tablet 640–1023 px, desktop ≥ 1024 px** —
+Tailwind's `sm`/`md`/`lg` are min-width 640/768/1024 px, so `lg` is where
+desktop begins ([Tailwind responsive design](https://tailwindcss.com/docs/responsive-design)).
+For each component, state:
 
 - What changes between ~390 px and desktop: layout, density, which variant
   renders. A desktop layout shrunk to fit is not a mobile design.
@@ -61,8 +72,9 @@ Tailwind, `sm`/`md`/`lg` say the same thing). For each component, state:
   bottom sheet on mobile, popover becomes drawer, sidebar becomes bottom
   bar or drawer, table becomes stacked cards or scrolls with a sticky first
   column. Nothing essential may simply vanish at small widths.
-- Touch targets 44–48 px minimum on touch ranges, and no information or
-  action available only on hover — hover does not exist on touch.
+- Touch targets at least 44×44 px on touch ranges (the project's
+  `DESIGN.md` may set a higher floor), and no information or action
+  available only on hover — hover does not exist on touch.
 
 The reference files carry the per-category version of this (navigation
 transforms, block stacking, hover equivalents). If the project's
@@ -73,7 +85,7 @@ reference ranges above.
 
 A copied component pasted as-is is slop with a different name. Before it
 ships, apply the project's tokens: colors (signal color only for action or
-the one thing that must be seen), radii (nested radius `r = R − P` only where
+the one thing that must be seen), radii (nested radius `r = max(0, R − P)`, only where
 corners actually nest), typography roles and line-height (body 1.5, subtitle
 1.25, small title 1.0, display 0.9 as a starting scale), spacing, and shadow
 tinted toward the surface color, never flat gray on color. Remove the demo's
@@ -108,16 +120,23 @@ Two checks, every screen:
 Also verify, at real sizes — **390×844 and a short window** (small height,
 keyboard open), not just a dragged browser corner: primary action reachable
 by thumb on mobile and never only at the end of a scroll; touch targets at
-least 48×48 px; nothing essential hidden, clipped, or hover-only at mobile
+least 44×44 px (or the project's `DESIGN.md` floor if higher); nothing essential hidden, clipped, or hover-only at mobile
 width; the desktop range checked too, not assumed; text contrast passes
 WCAG AA on the actual background (check the pair, don't assume); state is
 written in words, not only in color.
+
+Every check here needs evidence in the report — a screenshot or a
+measurement (a width, a contrast ratio, a computed size). Any check that
+was not executed is marked `untested`, browser or not, instead of being
+asserted; an untested claim presented as verified is the report's first
+bug.
 
 ### 7. Report per screen
 
 End UI work with a short report: component(s) chosen and from where,
 responsive behavior per range (what transforms, collapses, or disappears,
-and the widths actually tested), tokens applied, motion added (what, how
+and the widths tested — screenshot or measurement as evidence, `untested`
+for any check not executed), tokens applied, motion added (what, how
 long, why), gray/blur test result, and
 anything left undecided for a human. A screen delivered without this report
 is incomplete. A correction you receive twice becomes a written rule in the
