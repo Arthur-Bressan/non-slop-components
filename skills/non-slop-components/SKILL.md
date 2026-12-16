@@ -125,12 +125,22 @@ width; the desktop range checked too, not assumed; text contrast passes
 WCAG AA on the actual background (check the pair, don't assume); state is
 written in words, not only in color.
 
-Walk the keyboard too: Tab and Shift+Tab through the whole screen, and
-close whatever opens — focus returns to its trigger. The tab order follows
-reading order; a floating element appended at the end of the DOM is
-reached last, not where it sits visually; every icon-only control carries
-an accessible name; focus is visible at every stop; nothing is trapped or
-unreachable.
+Walk the keyboard too, in two passes:
+
+- **Page order.** Tab and Shift+Tab through the whole screen: the order
+  follows reading order; a floating element appended at the end of the DOM
+  is reached last, not where it sits visually; every icon-only control
+  carries an accessible name; focus is visible at every stop; no control
+  is unreachable.
+- **Modal containment.** When a dialog, sheet, or popover opens, focus
+  moves inside and stays contained while it is open. Then verify **every
+  way of closing it** — Esc, close button, backdrop click, explicit
+  action — separately: each one closes the overlay and returns focus to
+  its trigger. Testing one close path is not testing the modal.
+
+Page order is about the screen you landed on; containment is about the
+overlay on top of it. A screen with no dialogs owes only the first pass —
+and says so in the report.
 
 Every check here needs evidence in the report — a screenshot or a
 measurement (a width, a contrast ratio, a computed size). Any check that
