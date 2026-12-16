@@ -5,12 +5,10 @@ description: Use when choosing, adapting, or reviewing UI components — picking
 
 # Non-slop components
 
-You are the developer, not the UI designer. Taste comes from three places, in
-this order: the project's own design rules, a curated catalog of real
-components, and named principles. Never from your defaults. Your defaults are
-the slop: purple gradient, glass card, pulsing green dot, eyebrow label
-repeating the headline, hairline borders on everything, generic glow, emoji
-as icon, spinner floating alone.
+Make interface choices that serve the user's task and the project's
+identity. Use the project's design rules first, existing components next,
+and catalog references only for gaps. A familiar pattern is fine; an
+unexamined default is not.
 
 ## Workflow
 
@@ -36,6 +34,11 @@ inventing audience research or metrics. Use
 are not already clear. In a **local edit**, state the existing job and what
 must stay unchanged; skip the brief and reference reads when obvious.
 
+For new screens without an established visual direction, define one
+[art direction](references/art-direction.md) tied to the product before
+selecting UI. For an existing brand, preserve it rather than forcing a
+house style.
+
 ### 2. Fill the need from the project first, the catalog on a gap
 
 Look inside the project before opening any reference file: an existing
@@ -43,7 +46,11 @@ component in the repo, something the project's libraries already ship, a
 screen already built that can carry a variant. Reuse and adapt that — it
 already carries the project's tokens. Open the matching reference file
 only when there is a real gap, a need nothing in the project answers,
-and pick by need, not by novelty:
+and pick by need, not by novelty. Use the
+[component decision guide](references/component-decisions.md) when two
+patterns fit. A candidate that fails a requirement is out, even if it looks
+better. Then prefer the lowest interaction and maintenance cost:
+
 
 - Navigation, menus, tab bars, drawers → `references/navigation.md`
   (app navigation is thumb-first; site navigation may have character — do
@@ -77,13 +84,12 @@ For each component, state:
 
 - What changes between ~390 px and desktop: layout, density, which variant
   renders. A desktop layout shrunk to fit is not a mobile design.
-- Where the primary action sits per range: thumb-reachable and fixed above
-  the bottom navigation on mobile; it may join the header or toolbar on
-  desktop, where the cursor has no reach problem.
-- What collapses, what disappears, and what transforms: dialog becomes
-  bottom sheet on mobile, popover becomes drawer, sidebar becomes bottom
-  bar or drawer, table becomes stacked cards or scrolls with a sticky first
-  column. Nothing essential may simply vanish at small widths.
+- Where the primary action sits per range. Prefer a thumb-reachable
+  position on mobile; use fixed positioning only when it doesn't obscure
+  content, focus, or the on-screen keyboard.
+- What collapses or transforms. A sheet, drawer, stacked rows, or sticky
+  column is a candidate, not a rule. Keep a centered dialog when it better
+  suits a short, deliberate confirmation. Nothing essential may vanish.
 - Touch targets at least 44×44 px on touch ranges (the project's
   `DESIGN.md` may set a higher floor), and no information or action
   available only on hover — hover does not exist on touch.
@@ -96,11 +102,10 @@ reference ranges above.
 ### 4. Re-tokenize before use
 
 A copied component pasted as-is is slop with a different name. Before it
-ships, apply the project's tokens: colors (signal color only for action or
-the one thing that must be seen), radii (nested radius `r = max(0, R − P)`, only where
+ships, apply the project's tokens: colors (reserve emphasis for actions and meaningful states), radii (nested radius `r = max(0, R − P)`, only where
 corners actually nest), typography roles and line-height (body 1.5, subtitle
 1.25, small title 1.0, display 0.9 as a starting scale), spacing, and shadow
-tinted toward the surface color, never flat gray on color. Remove the demo's
+when useful to establish hierarchy. Remove the demo's
 copy, logos, and placeholder data. If the component cannot survive
 re-tokenizing, it was decoration, not a component — pick another.
 
@@ -109,13 +114,13 @@ re-tokenizing, it was decoration, not a component — pick another.
 Micro-animation exists to confirm touch, show a state change, or guide the
 eye. Nothing else.
 
-- Duration **120–320 ms**. Ease-out by default; spring only where the design
-  system names it (sliding indicator, sheet, bounce on confirmation).
+- Start at **120–320 ms** for micro-interactions and ease-out by default.
+  Vary timing only with a reason, without delaying the next action.
 - Respect `prefers-reduced-motion`. Animation never blocks the next tap;
   everything is interruptible.
 - The more a screen is used, the less it moves. Spend the polish on first
   use and on the peak-end moment (order confirmed, goal reached, task done) —
-  completion gets its own screen, never a silent return to home.
+  confirm completion and show the next step without forcing a new screen.
 - Ask for motion by name from `references/effects-and-motion.md` (stagger,
   origin awareness, shared element, skeleton instead of spinner) instead of
   inventing easing values.
@@ -177,7 +182,11 @@ project's `DESIGN.md` — propose the rule, don't just fix the instance.
 
 ## Named anti-slop rules
 
-Each rule has an alternative; "don't" alone produces timid UI.
+These are diagnostic heuristics, not aesthetic bans. A gradient with a
+clear brand or information job, a large mark on an editorial hero, or
+multiple semantic colors in charts can be appropriate. Preserve readability
+and don't make meaning depend on color alone. When deviating, name the user
+or brand problem the choice solves and check it in context.
 
 - **Eyebrow repeating the headline** ("FEATURES" above "Our features").
   Alternative: the eyebrow carries information the headline doesn't, or it
@@ -192,7 +201,8 @@ Each rule has an alternative; "don't" alone produces timid UI.
   with a job (action, state, the one focal element) and neutrals doing the
   rest.
 - **Glass card** (frosted blur panel) as default surface. Alternative: solid
-  surface from the token scale; glass only over imagery, where it earns it.
+  surface for reading; use glass only if it clarifies the hierarchy and
+  the foreground remains readable in every state.
 - **Emoji as icon or bullet.** Alternative: a real icon set, one stroke
   weight, or no icon.
 - **Spinner alone** for loading. Alternative: skeleton that matches the
@@ -210,7 +220,17 @@ Each rule has an alternative; "don't" alone produces timid UI.
 - **Urgency by color alone** (red text, red badge). Alternative: urgency in
   words with a real deadline, or not at all.
 
-## Hard limits
+## Requirements, project constraints, and heuristics
+
+- **Requirements:** keep important actions operable with the relevant input
+  modes, provide readable contrast and non-color cues, honor reduced motion,
+  and meet the modal keyboard gate where applicable. Verify in context;
+  don't waive these for a visual preference.
+- **Project constraints:** use the agreed tokens, component foundations,
+  supported devices, and stricter project accessibility requirements.
+- **Heuristics:** breakpoints, motion timing, CTA placement, and styling
+  defaults guide decisions where the project is silent. State the reason for
+  deviating; don't pretend a visual default is an accessibility requirement.
 
 - Do not install a library, skill, or MCP server from the catalog without
   checking its license and, for skills, reading what it instructs. Third-party
