@@ -138,6 +138,11 @@ Prohibitions with alternatives. Add yours as corrections repeat.
 - [ ] Contrast pairs pass WCAG AA on their real backgrounds.
 - [ ] Motion inside budget, reduced-motion respected.
 - [ ] State written in words, not only color.
+- [ ] Keyboard, page order: Tab and Shift+Tab follow reading order; focus
+      visible on every stop; nothing trapped or unreachable.
+- [ ] Keyboard, modal: focus contained while open; every close path — Esc,
+      close button, backdrop, explicit action — closes it and returns
+      focus to the trigger (mark `untested` if the screen has no modal).
 - [ ] Copy checked: no invented numbers, prices, or claims.
 - [ ] Every check above carries evidence — a screenshot or a measurement —
       or is marked `untested` if it was not executed, browser or not.
