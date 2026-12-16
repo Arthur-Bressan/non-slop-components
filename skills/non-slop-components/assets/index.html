@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example library · non-slop-components</title>
+<style>
+:root {color-scheme:light;--paper:#f6f3e9;--ink:#24251f;--muted:#55584e;--line:#d1cec2;--accent:#284939}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main {width:min(68rem,calc(100% - 2rem));margin-inline:auto;padding-block:clamp(2rem,7vw,6rem)}
+header {border-bottom:1px solid var(--line);padding-bottom:1.75rem;margin-bottom:2rem}
+.brand {font-family:ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+h1,h2 {font-family:Georgia,serif;line-height:1.02;font-weight:400;margin:.4em 0}
+h1 {font-size:clamp(2.65rem,8vw,5.6rem);letter-spacing:-.045em}
+h2 {font-size:clamp(2.15rem,5vw,3.4rem);letter-spacing:-.035em}
+p {max-width:54ch;margin:.65em 0}
+article {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,5vw,3.5rem)}
+figure {margin:0;border:1px solid var(--line)}
+img {display:block;width:100%;height:auto}
+figcaption {border-top:1px solid var(--line);padding:.55rem .8rem;color:var(--muted);font-size:.9rem}
+.note {color:var(--muted)}
+nav {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+nav a {display:inline-flex;align-items:center;min-height:44px;padding:.55rem .8rem;border:1px solid var(--line);color:var(--accent);font-weight:650;text-underline-offset:.2em}
+nav a:first-child {background:var(--accent);border-color:var(--accent);color:white;text-decoration:none}
+a:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:44rem){article{grid-template-columns:1fr}article>div{grid-row:1}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">non-slop-components</p>
+    <h1>Example library</h1>
+    <p>Runnable offline examples for specific UI decisions. Start with your project’s components and tokens; reach for these examples when there’s a gap.</p>
+  </header>
+  <article aria-labelledby="product-detail">
+    <figure>
+      <img src="product-detail-1280.png" alt="Aurora Lamp product detail example with the lamp illustration beside its price, variants and add-to-cart action">
+      <figcaption>Desktop capture · 1280 × 800 viewport</figcaption>
+    </figure>
+    <div>
+      <h2 id="product-detail">Product detail</h2>
+      <p>Choose a variant, see its price and confirm the selection. The primary action moves into a bottom bar on narrow screens.</p>
+      <p class="note">Illustrative demo: no real cart or checkout. The recipe lists the remaining limitations.</p>
+      <nav aria-label="Product detail resources">
+        <a href="product-detail.html">Open example</a>
+        <a href="../references/product-detail.md">Read the recipe</a>
+        <a href="product-detail-390.png">Mobile capture</a>
+      </nav>
+    </div>
+  </article>
+</main>
+</body>
+</html>

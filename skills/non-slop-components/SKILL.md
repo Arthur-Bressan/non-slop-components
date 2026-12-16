@@ -33,6 +33,8 @@ already carries the project's tokens. Open the matching reference file
 only when there is a real gap, a need nothing in the project answers,
 and pick by need, not by novelty:
 
+- A runnable offline example for a specific UI gap → `assets/README.md`.
+  Read the matching recipe; the HTML gallery is for visual browsing only.
 - Navigation, menus, tab bars, drawers → `references/navigation.md`
   (app navigation is thumb-first; site navigation may have character — do
   not mix the two).
