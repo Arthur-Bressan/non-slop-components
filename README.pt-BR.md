@@ -4,7 +4,7 @@
 
 Agentes de código constroem telas bem e têm gosto ruim. Sem freio, caem no mesmo gradiente roxo, glass card, ponto verde pulsando e hero genérico. A maioria das ferramentas anti-slop combate isso com uma lista de proibições. Este projeto segue o outro caminho: **curadoria mais método**. Ele dá ao agente mais de 120 componentes reais e nomeados, bibliotecas, padrões de navegação e referências — cada um com quando usar, quando evitar e o cuidado de licença ou fundação que importa; o comportamento responsivo vem descrito por entrada quando o componente tem um próprio, e como orientação por categoria quando não tem — mais um fluxo de trabalho para aplicá-los sem colar como vieram.
 
-Funciona com Claude Code, Codex, Cursor e qualquer agente que leia o formato `SKILL.md`.
+Escrita para Claude Code, Codex, Cursor, ZCode e qualquer agente que leia o formato `SKILL.md`.
 
 ## Instalação
 
@@ -29,7 +29,13 @@ cp -r non-slop-components/skills/non-slop-components ~/.claude/skills/   # Claud
 cp -r non-slop-components/skills/non-slop-components ~/.agents/skills/    # Codex
 ```
 
-Depois, peça ao seu agente para construir ou revisar uma tela. A skill dispara em trabalho de UI: escolher componentes, navegação, landing pages, dashboards, motion.
+O que foi verificado até aqui — separado porque são afirmações diferentes:
+
+- **Instalação** — os comandos acima foram rodados no Claude Code e no ZCode. No ZCode só a instalação global funciona (`npx skills add … -a zcode`, em `~/.zcode/skills`): skills colocadas dentro da pasta do projeto (`.claude/`, `.zcode/`, `.agents/`) são ignoradas.
+- **Visibilidade** — no ZCode, depois dessa instalação global, a skill aparece na lista de skills da sessão do agente.
+- **Uso** — ainda não confirmado. Num teste A/B de sessões limpas (15/12/2026) no ZCode, outra skill de design já instalada disparou nas duas execuções e esta nunca — é exatamente disso que a nota abaixo trata.
+
+Depois, peça ao seu agente para construir ou revisar uma tela. A skill foi escrita para disparar em trabalho de UI — escolher componentes, navegação, landing pages, dashboards, motion — mas numa máquina com outras skills de design instaladas, outra pode disparar primeiro; se ela não disparar, confira a lista de skills do agente.
 
 ## O que tem dentro
 

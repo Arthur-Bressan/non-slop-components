@@ -4,7 +4,7 @@
 
 Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. It gives the agent 120+ real, named components, libraries, navigation patterns, and references — each with when to use it, when to avoid it, and the license or foundation caveat that matters; responsive behavior is stated per entry where the component has its own and as per-category guidance where it doesn't — plus a workflow for applying them without pasting them in unchanged.
 
-Works with Claude Code, Codex, Cursor, and any agent that reads the `SKILL.md` format.
+Written for Claude Code, Codex, Cursor, ZCode, and any agent that reads the `SKILL.md` format.
 
 ## Install
 
@@ -29,7 +29,13 @@ cp -r non-slop-components/skills/non-slop-components ~/.claude/skills/   # Claud
 cp -r non-slop-components/skills/non-slop-components ~/.agents/skills/    # Codex
 ```
 
-Then ask your agent to build or review a screen. The skill triggers on UI work: choosing components, navigation, landing pages, dashboards, motion.
+What has been verified so far — kept separate because they are different claims:
+
+- **Install** — the commands above were run on Claude Code and ZCode. On ZCode only a global install works (`npx skills add … -a zcode`, into `~/.zcode/skills`): skills placed inside the project folder (`.claude/`, `.zcode/`, `.agents/`) are ignored.
+- **Visible** — on ZCode, after that global install, the skill appears in the agent's session skill list.
+- **Used** — not yet confirmed. In a clean-session A/B test (2026-12-15) on ZCode, an already-installed design skill fired on both runs and this one never did — that is what the note below is about.
+
+Then ask your agent to build or review a screen. The skill is written to trigger on UI work — choosing components, navigation, landing pages, dashboards, motion — but on a machine with other design skills installed, one of those may fire first; check your agent's skill list if it doesn't.
 
 ## What's inside
 
