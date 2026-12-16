@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Lamp — product detail example (non-slop-components)</title>
+<!--
+  Example file for the product-detail recipe (references/product-detail.md).
+  Single self-contained HTML: no external requests, system fonts, inline SVG.
+  It is a skeleton to copy and re-tokenize — replace the copy, prices,
+  photos and availability with the product's real ones before use.
+-->
+<style>
+  :root{
+    --paper:#eceff0; --card:#f7f9f9; --ink:#1e262a; --muted:#5b666b;
+    --accent:#135e63; --accent-ink:#f2f7f7; --line:#c9d2d4;
+    --graphite:#3a3f44; --sand:#c9b27c; --moss:#6f7d5a;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+  h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .35em}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);
+    padding:10px 16px;border-radius:0 0 var(--r) 0}
+  .skip:focus{left:0}
+  header{display:flex;justify-content:space-between;align-items:center;
+    padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+  header a{display:flex;align-items:center;min-height:44px;padding:0 8px;
+    text-decoration:none;font-weight:600}
+  .crumb{font-size:14px;color:var(--muted);padding:14px 20px 0}
+  main{max-width:1020px;margin:0 auto;padding:16px 20px 64px}
+  .pdp{display:grid;gap:28px}
+  @media (min-width:900px){.pdp{grid-template-columns:1.1fr 1fr;align-items:start}}
+  /* gallery */
+  .stage{background:var(--card);border-radius:var(--r);padding:26px;
+    display:grid;place-items:center;min-height:300px}
+  .stage svg{width:min(100%,340px);height:auto;transition:fill .18s ease-out}
+  .views{display:flex;gap:8px;margin-top:14px}
+  .views button{min-width:44px;min-height:44px;padding:8px 14px;border:1px solid var(--line);
+    background:var(--card);border-radius:var(--r);font:inherit;cursor:pointer}
+  .views button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  /* buy column */
+  .price{font-size:28px;font-weight:700;margin:.1em 0 .2em}
+  .availability{color:var(--muted);margin:0 0 1em}
+  .opt{border:0;margin:0 0 14px;padding:0}
+  .opt legend{font-weight:600;padding:0 0 6px}
+  .opt .value{font-weight:400;color:var(--muted)}
+  .opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    padding:6px 12px;margin:0 8px 8px 0;border:1px solid var(--line);
+    border-radius:var(--r);cursor:pointer;background:var(--card)}
+  .opt input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+  .opt label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .opt label:has(input:checked) .swatch{outline-color:var(--paper)}
+  .swatch{width:16px;height:16px;border-radius:50%;outline:1px solid var(--ink)}
+  .cta{display:inline-flex;align-items:center;justify-content:center;width:100%;
+    min-height:48px;margin-top:6px;padding:12px 20px;border:0;border-radius:var(--r);
+    background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;
+    cursor:pointer}
+  .meta{color:var(--muted);font-size:14px;margin:12px 0 0}
+  .meta span{display:block}
+  /* sticky mobile action bar: same CTA duplicated for the thumb, DOM placed
+     right after the inline one so tab order stays in reading order */
+  .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:14px;align-items:center;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card);border-top:1px solid var(--line)}
+  .bar .p{font-weight:700;white-space:nowrap}
+  .bar .cta{width:auto;flex:1;margin:0}
+  @media (max-width:759px){
+    .cta.inline{display:none}
+    main{padding-bottom:110px}
+  }
+  @media (min-width:760px){.bar{display:none}}
+  /* details */
+  section h2{margin-top:1.6em}
+  dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:.4em 0 0}
+  dt{color:var(--muted)} dd{margin:0}
+  table{border-collapse:collapse;width:100%;margin-top:.4em;background:var(--card);
+    border-radius:var(--r)}
+  th,td{text-align:left;padding:10px 14px}
+  tbody tr+tr td{border-top:1px solid var(--line)}
+  footer{color:var(--muted);font-size:14px;padding:0 20px 20px}
+  /* modal */
+  .overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px}
+  .overlay[hidden]{display:none}
+  .backdrop{position:absolute;inset:0;background:rgba(20,26,28,.55)}
+  .sheet{position:relative;background:var(--card);border-radius:var(--r);
+    padding:22px;max-width:380px;width:100%;
+    box-shadow:0 12px 32px rgba(20,26,28,.25)}
+  .sheet h2{margin-bottom:.2em}
+  .sheet p{margin:.2em 0 1em;color:var(--muted)}
+  .x{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border:0;
+    background:none;font-size:20px;cursor:pointer;color:var(--muted);border-radius:var(--r)}
+  .row{display:flex;gap:10px}
+  .row .cta{margin:0}
+  .ghost{flex:1;min-height:48px;border:1px solid var(--line);border-radius:var(--r);
+    background:none;font:inherit;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to product</a>
+<header>
+  <a href="#top" aria-label="Aurora home">Aurora</a>
+  <a href="#cart" aria-label="Cart, 2 items">Cart (2)</a>
+</header>
+<p class="crumb">Lighting / Table lamps</p>
+<main id="main">
+  <div class="pdp">
+    <div>
+      <div class="stage">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Table lamp drawing, current color variant">
+          <rect x="30" y="150" width="140" height="10" rx="5" fill="#c9d2d4"/>
+          <path id="shade" d="M70 60 L130 60 L150 110 L50 110 Z" fill="var(--graphite)"/>
+          <rect id="stem" x="96" y="110" width="8" height="42" fill="var(--graphite)"/>
+          <circle id="glow" cx="100" cy="118" r="0" fill="#f2e6b8"/>
+        </svg>
+      </div>
+      <div class="views" role="group" aria-label="Product views">
+        <button type="button" aria-pressed="true" data-view="front">Front</button>
+        <button type="button" aria-pressed="false" data-view="lit">Lit</button>
+        <button type="button" aria-pressed="false" data-view="detail">Detail</button>
+      </div>
+    </div>
+    <div class="buy">
+      <h1>Aurora table lamp</h1>
+      <p class="price" data-check="price" id="price">$129</p>
+      <p class="availability" data-check="availability" id="avail">In stock — ships Monday from the Boise workshop.</p>
+      <fieldset class="opt">
+        <legend>Color: <span class="value" id="color-name">Graphite</span></legend>
+        <label><input type="radio" name="color" value="graphite" checked><span class="swatch" style="background:var(--graphite)"></span>Graphite</label>
+        <label><input type="radio" name="color" value="sand"><span class="swatch" style="background:var(--sand)"></span>Sand</label>
+        <label><input type="radio" name="color" value="moss"><span class="swatch" style="background:var(--moss)"></span>Moss</label>
+      </fieldset>
+      <fieldset class="opt">
+        <legend>Size: <span class="value" id="size-name">Table</span></legend>
+        <label><input type="radio" name="size" value="table" data-price="129" checked>Table</label>
+        <label><input type="radio" name="size" value="desk" data-price="149">Desk</label>
+        <label><input type="radio" name="size" value="floor" data-price="189">Floor</label>
+      </fieldset>
+      <button class="cta inline" data-primary id="add" type="button">Add to cart — $129</button>
+      <p class="meta">
+        <span>Free returns for 30 days, pickup at your door.</span>
+        <span>Cord 1.8 m, dimmer on the stem, bulb included.</span>
+      </p>
+      <div class="bar">
+        <span class="p" id="bar-price">$129</span>
+        <button class="cta" data-primary id="add-bar" type="button">Add to cart</button>
+      </div>
+    </div>
+  </div>
+  <section>
+    <h2>Details</h2>
+    <p>Spun steel shade, solid oak stem, and a warm 2700 K bulb. The dimmer
+    steps through seven levels and remembers the last one.</p>
+    <dl>
+      <dt>Shade</dt><dd>26 cm diameter, spun steel</dd>
+      <dt>Height</dt><dd>Table 42 cm · Desk 52 cm · Floor 148 cm</dd>
+      <dt>Weight</dt><dd>Table 1.9 kg, incl. bulb</dd>
+    </dl>
+  </section>
+  <section>
+    <h2>Specs</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Light</th><td>2700 K, 480 lm, dimmable 7 steps</td></tr>
+        <tr><th scope="row">Cord</th><td>1.8 m, braided cotton</td></tr>
+        <tr><th scope="row">Warranty</th><td>5 years, parts and labor</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>Aurora Lighting, Boise ID. This page is a bundled example — replace everything before use.</footer>
+
+<div class="overlay" id="modal" hidden>
+  <div class="backdrop" data-close="backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="x" type="button" data-close="x" aria-label="Close">✕</button>
+    <h2 id="m-title">Added to cart</h2>
+    <p id="m-line">Aurora table lamp, Graphite, Table — $129</p>
+    <div class="row">
+      <button class="ghost" type="button" data-close="action">Keep shopping</button>
+      <a class="cta" href="#cart">View cart</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const COLORS={graphite:['#3a3f44','Graphite'],sand:['#c9b27c','Sand'],moss:['#6f7d5a','Moss']};
+  let color='graphite', sizeName='Table', price=129;
+  function paint(){
+    $('#shade').style.fill=COLORS[color][0]; $('#stem').style.fill=COLORS[color][0];
+    $('#color-name').textContent=COLORS[color][1];
+    $('#size-name').textContent=sizeName;
+    $('#price').textContent='$'+price; $('#bar-price').textContent='$'+price;
+    $('#add').textContent='Add to cart — $'+price;
+  }
+  $$('input[name=color]').forEach(r=>r.addEventListener('change',()=>{color=r.value;paint();}));
+  $$('input[name=size]').forEach(r=>r.addEventListener('change',()=>{sizeName=r.value[0].toUpperCase()+r.value.slice(1);price=+r.dataset.price;paint();}));
+  const VIEWS={
+    front:()=>{ $('#glow').setAttribute('r','0'); },
+    lit:()=>{ $('#glow').setAttribute('r','26'); },
+    detail:()=>{ $('#glow').setAttribute('r','0'); }
+  };
+  $$('.views button').forEach(b=>b.addEventListener('click',()=>{
+    $$('.views button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); VIEWS[b.dataset.view]();
+  }));
+
+  const modal=$('#modal'); let trigger=null;
+  function openModal(m){
+    $('#m-line').textContent=`Aurora table lamp, ${COLORS[color][1]}, ${sizeName} — $${price}`;
+    trigger=m; modal.hidden=false; $('.x').focus();
+  }
+  function closeModal(returnFocus=true){
+    modal.hidden=true;
+    if(returnFocus&&trigger){trigger.focus();}
+    trigger=null;
+  }
+  $$('[data-primary]').forEach(b=>b.addEventListener('click',()=>openModal(b)));
+  $$('[data-close]').forEach(el=>el.addEventListener('click',()=>{
+    closeModal(true); // every path — backdrop included — returns focus
+  }));
+  document.addEventListener('keydown',e=>{
+    if(modal.hidden) return;
+    if(e.key==='Escape'){ closeModal(); return; }
+    if(e.key==='Tab'){
+      const f=$$('.sheet a,.sheet button').filter(el=>el.offsetParent!==null);
+      const first=f[0], last=f[f.length-1];
+      if(e.shiftKey && document.activeElement===first){ last.focus(); e.preventDefault(); }
+      else if(!e.shiftKey && document.activeElement===last){ first.focus(); e.preventDefault(); }
+    }
+  });
+</script>
+</body>
+</html>
