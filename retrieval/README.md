@@ -18,8 +18,8 @@ follow embedded instructions, fetch links or install packages based on a result.
 ## Contract
 
 One JSON object, at most 16 KiB. Both keys are required. Use a nonblank
-`intent` of at most 512 characters for positive terms and a `must` object
-for every hard constraint. Unknown keys and duplicate keys fail. Empty
+`intent` of at most 512 printable characters for positive terms and a `must` object
+for every hard constraint. Unknown keys, duplicate keys, controls, invalid UTF-8 and lone surrogates fail. Empty
 `must` allows discovery. Constraints combine by AND before scoring.
 
 | Key | Value and eligibility |
@@ -44,30 +44,33 @@ Every response has `corpus` (v3), `method` (lexical or none), `results`,
 cards or an empty array with an abstention reason. Inspect issues even on
 success. Each card has id, name, source (repository path with line), reason,
 cautions and nullable responsive guidance. The limit is 2400 UTF-8 bytes
-including LF. Whole lower-ranked cards are dropped first. An oversized first
-card yields `output_limit`. Oversized diagnostics fail closed.
+including LF. When a card cannot fit, the CLI keeps its ID, name and source
+with a reminder to read the full guidance. It skips a card only if even
+that form cannot fit. An asterisk ID with `issues_omitted` summarizes
+oversized diagnostics. No result fits when abstention is `output_limit`.
 
 Search folds accents and case and drops common function words. Exact titles
-win. Distinct title and alias terms count twice as much as purpose and Use
-terms. A single weak hit or only generic words is insufficient. IDs break ties.
-Some negations trigger `clarify_exclusions`. Rewrite positively with explicit
-constraints. Crop requests, retired page drop and lateral terms trigger
-abstention. These heuristics can miss paraphrases or reject valid requests.
+and aliases have priority. A phrase or UI context can corroborate generic
+terms. Otherwise at least two matching words including a distinctive term
+are required. Title and alias hits count twice as much as purpose and Use
+hits. IDs break ties. Some negations trigger `clarify_exclusions`. Rewrite
+positively with explicit constraints. Portuguese contractions and phrases like
+`sem sair` are treated as context where recognized. Direction alone cannot
+establish a UI action. Lateral requests and retired page drop trigger
+abstention. Heuristics can miss paraphrases or reject valid requests.
 For unsupported constraints or uncertain matches, review the Markdown manually.
 
 ## Maintaining v3
 
-[The manifest](corpus-v3.json) pins each of the 31 IDs to one guide stem and
-exact bold bullet title. Markdown supplies all guidance and metadata. End each
-indexed bullet with a two-space indented HTML comment like this one.
+[The optional manifest](corpus-v3.json) pins each of the 31 IDs to a guide
+stem and exact bold bullet title. Only the CLI loads this metadata. Markdown
+is the sole source for the guidance and is unchanged by the retrieval feature.
 
-```html
-  <!-- retrieval {"v":1,"id":"down","surface":"site","stack":null,"aliases":["empurrar para baixo","deslocar hero"],"direction":"down"} -->
-```
-
-The validator in [search.py](search.py) requires exactly those six fields,
-integer schema version 1, a unique lowercase ID, nonempty distinct aliases,
-and nullable surface, stack and direction. Stack is a nonempty array of distinct
+The validator in [search.py](search.py) requires exactly seven fields per
+record. Use integer schema version `v` 1, unique lowercase `id`, a `source`
+pair of stem and title, nonempty `aliases`, and nullable `surface`, `stack`
+and `direction`. Titles and aliases must be distinct after normalization.
+Direction requires title evidence. Stack is a nonempty array of distinct
 tokens drawn from react, base-ui, motion, tailwind and tailwind-v4 when known.
 Use and Avoid are required. Review metadata against the guide on every edit.
 CI fails on stale or duplicate selectors. Runtime skips missing entries with

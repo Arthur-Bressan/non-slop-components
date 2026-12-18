@@ -8,12 +8,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REF = Path("skills/non-slop-components/references")
 FLAGS = {"keyboard", "focus", "reduced_motion"}
-STOP = set("a o um uma os as de da do das dos no na e em para por com pelo sem ao so the a an of to on with in and for at as or ui".split())
+STOP = set("a o um uma os as de da do das dos no na nos nas e em para por com pelo sem ao so the a an of to on with in and for at as or ui".split())
 
 
 def plain(s):
-    return " ".join(re.findall("[a-z0-9]+", unicodedata.normalize(
-        "NFKD", s.casefold()).encode("ascii", "ignore").decode()))
+    folded = unicodedata.normalize("NFKD", s.casefold())
+    return " ".join(re.findall("[a-z0-9]+", "".join(
+        ch for ch in folded if not unicodedata.combining(ch))))
 
 
 def words(s):
@@ -25,20 +26,21 @@ DIRECTIONS = ("down", "diagonal", "lateral")
 MAX_BYTES = 2400
 
 
+def clean(text):
+    return isinstance(text, str) and text.isprintable() and "\ufffd" not in text
+
+
 def strings(items):
     return (isinstance(items, list)
-            and all(isinstance(x, str) and x and x == x.strip()
-                    and x.isprintable() for x in items)
+            and all(clean(x) and x and x == x.strip() for x in items)
             and len(set(items)) == len(items))
 
 
-def metadata(line):
-    match = re.fullmatch(r"  <!-- retrieval (.+) -->", line)
-    if not match or "--" in match[1]:
-        raise ValueError("invalid marker")
-    m = json.loads(match[1], object_pairs_hook=unique)
+def metadata(m):
     if (not isinstance(m, dict)
-            or set(m) != {"id", "v", "surface", "stack", "direction", "aliases"}
+            or set(m) != {"id", "v", "surface", "stack", "direction", "aliases", "source"}
+            or not strings(m["source"]) or len(m["source"]) != 2
+            or not re.fullmatch("[a-z-]+", m["source"][0])
             or type(m["v"]) is not int or m["v"] != 1
             or not isinstance(m["id"], str) or not re.fullmatch("[a-z0-9-]+", m["id"])
             or m["surface"] not in ("app", "site", None)
@@ -51,14 +53,18 @@ def metadata(line):
     return m
 
 
-def read_card(content, path, name):
+def read_card(content, path, m):
+    name = m["source"][1]
     title = re.escape(name)
     marker = rf"^- \*\*(?:{title}\*\*|\[{title}\]\()"
     hit, = re.finditer(marker, content, re.M)
     line = content.count("\n", 0, hit.start()) + 1
-    block = re.split(r"\n(?!  )", content[hit.start():], 1)[0]
-    body, _, last = block.rpartition("\n")
-    m = metadata(last)
+    body = re.split(r"\n(?!  )", content[hit.start():], 1)[0]
+    if any(not clean(line) for line in body.split("\n")):
+        raise ValueError("control character in guidance")
+    direction = m["direction"]
+    if direction and direction not in words(name):
+        raise ValueError("direction lacks title evidence")
     fields = re.split(r"\n  (Use|Avoid|Responsive|Caveat): ", body)
     labels = fields[1::2]
     notes = dict(zip(labels, (" ".join(v.split()) for v in fields[2::2])))
@@ -70,7 +76,7 @@ def read_card(content, path, name):
         if not re.search(r"\b" + plain(token) + r"\b", evidence):
             raise ValueError("missing stack evidence")
     return dict(id=m["id"], name=name, source=f"{path.as_posix()}#L{line}",
-                purpose=" ".join(fields[0].split()), aliases=" ".join(m["aliases"]),
+                purpose=" ".join(fields[0].split()), aliases=m["aliases"],
                 use=notes["Use"], avoid=notes["Avoid"], caveat=notes.get("Caveat"),
                 responsive=notes.get("Responsive"), stack=m["stack"],
                 surface=m["surface"], direction=m["direction"], license=None,
@@ -83,35 +89,36 @@ def catalog(root=HERE.parent, *, issues=None):
     if not index.resolve().is_relative_to(root):
         raise ValueError("external manifest")
     manifest = json.loads(index.read_text(encoding="utf8"), object_pairs_hook=unique)
-    if not isinstance(manifest, dict) or len(manifest) != 31:
+    if not isinstance(manifest, list) or len(manifest) != 31:
         raise ValueError("invalid v3 manifest")
     guides = {}
     seen = set()
-    for file in sorted((root / REF).glob("*.md")):
+    selectors = set()
+    phrases = set()
+    cards = {}
+    for item in manifest:
+        m = metadata(item)
+        key = m["id"]
+        ref, name = m["source"]
+        selector = (ref, name)
+        if key in seen or selector in selectors:
+            raise ValueError("duplicate ID or selector")
+        seen.add(key)
+        selectors.add(selector)
+        for phrase in [name, *m["aliases"]]:
+            normalized = plain(phrase)
+            if not normalized or normalized in phrases:
+                raise ValueError("duplicate or empty normalized phrase")
+            phrases.add(normalized)
+        path = REF / (ref + ".md")
+        file = root / path
         if not file.resolve().is_relative_to(root):
             raise ValueError("external guide")
-        content = file.read_text(encoding="utf8")
-        guides[file.stem] = content
-        for line in content.splitlines():
-            if "<!-- retrieval" in line:
-                key = metadata(line)["id"]
-                if key in seen or key not in manifest:
-                    raise ValueError("duplicate or unexpected ID")
-                seen.add(key)
-    cards = {}
-    for key, selector in manifest.items():
-        if (not strings(selector) or len(selector) != 2
-                or not re.fullmatch("[a-z-]+", selector[0])
-                or not re.fullmatch("[a-z0-9-]+", key)):
-            raise ValueError("invalid selector")
-        ref, name = selector
-        path = REF / (ref + ".md")
         try:
-            card = read_card(guides[ref], path, name)
-            if card["id"] != key:
-                raise ValueError("wrong ID")
-            cards[key] = card
-        except (ValueError, KeyError) as exc:
+            if ref not in guides:
+                guides[ref] = file.read_text(encoding="utf8")
+            cards[key] = read_card(guides[ref], path, m)
+        except (ValueError, OSError) as exc:
             issue = dict(id=key, source=path.as_posix(), error="invalid_or_missing_entry")
             if issues is None:
                 raise ValueError(issue) from exc
@@ -125,7 +132,7 @@ def validate(q):
     if not isinstance(q, dict) or set(q) != {"intent", "must"}:
         raise ValueError()
     intent, must = q["intent"], q["must"]
-    if not isinstance(intent, str) or not intent.strip() or len(intent) > 512 or not isinstance(must, dict):
+    if not clean(intent) or not intent.strip() or len(intent) > 512 or not isinstance(must, dict):
         raise ValueError()
     for k, v in must.items():
         if k in FLAGS:
@@ -139,7 +146,7 @@ def validate(q):
         elif k == "surface":
             valid = v in ("app", "site")
         else:
-            valid = k in ("stack", "license") and isinstance(v, str) and bool(v.strip())
+            valid = k in ("stack", "license") and strings([v])
         if not valid:
             raise ValueError()
 
@@ -165,6 +172,8 @@ GENERIC = set("""
 aba abas tab tabs movement movimento motion menu button botao app mobile celular
 lista list site page pagina action acao bar barra drawer bottom press click clique
 visual screen tela telas side push empurrar top primary fixed scroll
+baixo down diagonal diagonally diagonalmente rolar slides slide while into before
+show whole long order confirm total images code codigo move new want need use
 """.split())
 
 
@@ -175,16 +184,29 @@ def envelope(method="none", *, results=None, abstain=None, error=None, issues=No
 
 
 def lexical(intent, card):
-    if plain(intent) == plain(card["name"]):
+    normalized = plain(intent)
+    if normalized == plain(card["name"]):
         return 1.0
+    aliases = [plain(x) for x in card["aliases"]]
+    if normalized in aliases:
+        return .999
     q = words(intent)
-    strong = words(card["name"] + " " + card["aliases"])
+    strong = words(card["name"] + " " + " ".join(aliases))
     weak = words(re.sub(r"https?://\S+", "", card["purpose"]) + " " + card["use"]) - strong
     hits = q & strong
     extra = q & weak
-    if (hits | extra) <= GENERIC:
-        return 0.0
-    if not hits and len(extra) < 2:
+    # A phrase can be distinctive even when its individual words are generic.
+    phrase = any(" " in a and f" {a} " in f" {normalized} " for a in aliases)
+    if (card["direction"] and q & {"down", "baixo", "diagonal", "diagonally", "diagonalmente"}
+            and q & {"push", "pushes", "move", "empurrar", "empurra", "deslocar"}
+            and q & {"site", "page", "pagina", "hero", "drawer", "menu", "gaveta"}):
+        phrase = True
+    if (hits & (set(aliases) | {plain(card["name"]), "carrinho", "filtro"})
+            and q & {"app", "site", "tela", "celular", "mobile", "painel", "menu", "rodape"}):
+        phrase = True
+    if hits & {"filters", "filtros", "filtro"} and q & {"list", "lista", "screen", "tela"}:
+        phrase = True
+    if not phrase and ((hits | extra) <= GENERIC or len(hits | extra) < 2):
         return 0.0
     return .99 * (len(hits) + .5 * len(extra)) / len(q)
 
@@ -196,11 +218,23 @@ def search(q, cards):
     intent = q["intent"]
     normalized = plain(intent)
     # Portuguese "no celular" and "sem sair" can describe location and flow.
-    guard_text = re.sub(r"\bimagens no hover\b", "imagens hover", normalized)
-    if re.search(r"\b(nao|nunca|evite|evitar|exceto|excluir|proibido|sem(?! sair\b)|"
-                 r"not|never|don t|dont|can t|cannot|avoid|exclude|except|without(?! leaving\b)|"
-                 r"no(?! (?:celular|app|site|menu do|rodape|topo|final|fundo|"
-                 r"botao|desktop|mobile|carrinho|painel|scroll)\b))\b", guard_text):
+    guard_text = re.sub(r"\b(?:sem sair|sem estilo|without leaving|unstyled|"
+                        r"not only|nao so|nao apenas|sem tirar|sem deixar|without exiting)\b", " ", normalized)
+    # A Portuguese contraction needs surrounding language or a location.
+    portuguese = re.search(r"\b(quero|preciso|busca|imagens|filtro|filtros|menu do|"
+                           r"mostrar|colocar|clique|para|com|de|da|barra|abas|"
+                           r"carrinho|botao|gaveta|painel|mapa|tela|pesquisa)\b", guard_text)
+    if re.search(r"\bno (?:dependencies|libraries|new|extra)\b", guard_text):
+        return envelope(abstain="clarify_exclusions")
+    if portuguese:
+        guard_text = re.sub(r"\bno (?=\w)", " ", guard_text)
+    else:
+        guard_text = re.sub(r"\bno (celular|rodape|topo|fundo|cabecalho)\b", r"\1", guard_text)
+    if re.search(r"\b(nao|nem|nunca|jamais|evite|evitar|exceto|excluir|dispensar|"
+                 r"proibid[oa]|sem|em vez de|ao inves de|livre de|"
+                 r"no|not|never|don t|dont|can t|cant|cannot|won t|wont|shouldn t|"
+                 r"mustn t|doesn t|isn t|isnt|avoid|exclude|except|without|"
+                 r"instead of|rather than|neither|nor|anything but|free of)\b", guard_text):
         return envelope(abstain="clarify_exclusions")
     if re.search(r"\b(crop|cropping|recorte de imagem|recortar imagem)\b", normalized):
         return envelope(abstain="unsupported_crop")
@@ -213,6 +247,10 @@ def search(q, cards):
         ("down", r"\b(down|downward|downwards|baixo)\b"),
         ("diagonal", r"\b(diagonal|diagonally|diagonalmente)\b"),
     ) if re.search(pattern, normalized)}
+    if directions and not re.search(
+            r"\b(push|pushes|empurrar|empurra|deslocar|drawer|gaveta|menu|site|page|"
+            r"pagina|slide|deslize|pointer|hero)\b", normalized):
+        return envelope(abstain="no_match")
     pool = {c["id"]: c for c in cards.values()
             if eligible(c, q["must"]) and (not directions or directions == {c["direction"]})}
     ranked = []
@@ -250,7 +288,6 @@ def main():
         validate(q)
         if len(sys.argv) != 1:
             raise ValueError()
-        q["intent"].encode("utf8")
     except (ValueError, RecursionError):
         return envelope(error="invalid_request")
     try:
@@ -264,14 +301,28 @@ def main():
 
 
 def bounded(response):
-    # Preserve whole cards and their warnings. Never truncate JSON or UTF-8.
-    if len(encode(response)) + 1 > MAX_BYTES and response["issues"]:
-        return envelope(error="catalog_unavailable")
-    while len(encode(response)) + 1 > MAX_BYTES and response["results"]:
-        response["results"].pop()
-        if not response["results"]:
-            return envelope(abstain="output_limit")
-    return response
+    """Keep rank order and provenance even when notes or diagnostics overflow."""
+    def fits(obj):
+        return len(encode(obj)) + 1 <= MAX_BYTES
+
+    out = dict(response, results=[], issues=[])
+    if response["issues"]:
+        out["issues"] = [dict(id="*", source="corpus-v3.json", error="issues_omitted")]
+    for card in response["results"][:3]:
+        candidate = dict(out, results=out["results"] + [card])
+        if not fits(candidate):
+            # Never clip a warning into a different statement.
+            summary = dict(card, reason="Read the cited guide for full guidance.",
+                           cautions=["Review all cautions at source."], responsive=None)
+            candidate["results"][-1] = summary
+            if not fits(candidate):
+                continue
+        out = candidate
+    if response["results"] and not out["results"]:
+        out["abstain"] = "output_limit"
+    if fits(dict(out, issues=response["issues"])):
+        out["issues"] = response["issues"]
+    return out
 
 
 if __name__ == "__main__":

@@ -36,7 +36,6 @@ decision, not a side effect:
   Use: landing pages, portfolios, client sites that should look calm and
   competent.
   Avoid: expecting spectacle; quiet is the feature.
-  <!-- retrieval {"v":1,"id":"tailark","surface":"site","stack":null,"aliases":["blocos discretos","marketing tranquilo","quiet blocks"],"direction":null} -->
 - **[Velox Themes](https://veloxthemes.com/)** — site sections/components
   built for AI agents to consume (services with hover image tabs, booking
   button with photos, "us vs them" cards, pricing with 3D flip). Free tier
@@ -46,14 +45,12 @@ decision, not a side effect:
   Avoid: the flip/pricing tricks where the audience needs to compare calmly.
   Responsive: hover image tabs need a tap or scroll equivalent on touch;
   a 3D flip on a phone is a tap target that hides the price.
-  <!-- retrieval {"v":1,"id":"velox","surface":"site","stack":null,"aliases":["preço com giro","fotos de serviços","flip pricing"],"direction":null} -->
 - **[Supahero](https://supahero.io/)** — a curated gallery of hero
   screenshots (500+ per community claims), now part of ScreensDesign. It is
   reference, not copy-paste.
   Use: choosing a hero structure before building one.
   Avoid: copying a hero's layout and copy shape wholesale; steal structure,
   hierarchy, and rhythm.
-  <!-- retrieval {"v":1,"id":"hero","surface":"site","stack":null,"aliases":["galeria de heróis","hero screenshots"],"direction":null} -->
 - **[landing.love](https://www.landing.love/) and [lapa.ninja](https://www.lapa.ninja)**
   — landing page galleries.
   Use: reference before designing; name the principle you are taking.
@@ -64,7 +61,6 @@ decision, not a side effect:
   cards over it.
   Use: highlights, landing heroes, social posts.
   Avoid: lists and catalogs, where scanning speed is the design.
-  <!-- retrieval {"v":1,"id":"planes","surface":"site","stack":null,"aliases":["recorte gigante","título atrás","cutout poster"],"direction":null} -->
 - **One question per screen** — a 7-field form with a captcha becomes one
   question per screen, tappable options that advance on their own, contact
   details last, arriving formatted where the business actually reads them
@@ -72,14 +68,12 @@ decision, not a side effect:
   creators', not measured here.
   Use: applications, briefings, lead capture on mobile.
   Avoid: expert tools where users expect to see and edit everything at once.
-  <!-- retrieval {"v":1,"id":"question","surface":"site","stack":null,"aliases":["uma pergunta por tela","formulário progressivo","lead capture"],"direction":null} -->
 - **Paywall that converts** — outcome message first, price anchoring, social
   proof, objection FAQ, one large repeated CTA. Percentages circulating with
   this pattern are creators' claims.
   Use: subscription and package pages.
   Avoid: dark patterns dressed as structure — pre-checked add-ons, hidden
   totals, countdowns that reset.
-  <!-- retrieval {"v":1,"id":"paywall","surface":"site","stack":null,"aliases":["assinatura","objeções","subscription pricing"],"direction":null} -->
 
 ## Framer — only for sites built in Framer
 

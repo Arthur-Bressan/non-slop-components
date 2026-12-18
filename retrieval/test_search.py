@@ -131,16 +131,70 @@ class TestSearch(unittest.TestCase):
             self.assertEqual(s.search(dict(intent=text, must={}), self.cards)["results"][0]["id"],
                              "sheet")
 
+    def test_all_aliases(self):
+        for key, card in self.cards.items():
+            for alias in card["aliases"]:
+                with self.subTest(alias=alias):
+                    answer = s.search(dict(intent=alias, must={}), self.cards)
+                    self.assertEqual(answer["results"][0]["id"], key)
+
+    def test_adversarial_pairs(self):
+        pairs = [
+            ("diagonal pointer", "diagonal", "diagonal de um quadrado"),
+            ("Empurrar a página para baixo", "down", "rolar para baixo"),
+            ("push the page down", "down", "scroll down the page"),
+            ("barra de abas no celular", "tabs", "no tabs in this app"),
+            ("clique em botão na tela", "press", "not a button press"),
+            ("atalhos nas abas", "variants", "abas de um fichário"),
+            ("busca inferior nos celulares", "search", "sem busca inferior"),
+            ("primitivos sem estilo", "base", "anything but Base UI"),
+            ("menu com imagens no hover", "morph", "menu sem imagens no hover"),
+            ("filtro no celular", "sheet", "filtro no celular, mas não bottom sheet"),
+            ("filters without leaving the list", "sheet", "no filters in this app"),
+            ("no rodapé quero carrinho", "bag", "carrinho de brinquedo"),
+            ("mapa no app", "map", "mapa de constelações"),
+            ("not only verification code", "coss", "use a password instead of verification code"),
+            ("scroll em lista longa", "shrink", "scroll down"),
+            ("Motion Primitives", "motion", "mustn’t use Motion Primitives"),
+        ]
+        for yes, key, no in pairs:
+            with self.subTest(yes=yes, no=no):
+                good = s.search(dict(intent=yes, must={}), self.cards)
+                self.assertEqual([x["id"] for x in good["results"]][:1], [key])
+                self.assertFalse(s.search(dict(intent=no, must={}), self.cards)["results"])
+
+    def test_cli_regressions(self):
+        for intent, key in (("diagonal pointer", "diagonal"), ("rolar para baixo", None),
+                            ("barra de abas no celular", "tabs"), ("no bottom sheet", None)):
+            raw = s.encode(dict(intent=intent, must={}))
+            data = subprocess.run([sys.executable, "-B", s.HERE / "search.py"],
+                                  input=raw, capture_output=True, check=True).stdout
+            result = json.loads(data)
+            self.assertEqual(set(result), set(s.envelope()))
+            self.assertEqual([r["id"] for r in result["results"]][:1], [key] if key else [])
+            self.assertLessEqual(len(data), 2400)
+
+    def test_unicode(self):
+        for char in ("\0", "\t", "\n", "\u202e", "\u200b", "\ud800", "\ufffd"):
+            for q in (dict(intent="Arc" + char, must={}),
+                      dict(intent="Arc", must={"stack": "react" + char}),
+                      dict(intent="Arc", must={"allowed_dependencies": ["x" + char]})):
+                with self.assertRaises(ValueError):
+                    s.validate(q)
+        q = dict(intent="ac\u0327a\u0303o fixa", must={})
+        self.assertEqual(s.search(q, self.cards)["results"][0]["id"], "pin")
+
     def test_metadata(self):
         base = dict(v=1, id="pin", aliases=["confirmar"], direction=None,
-                    stack=None, surface="app")
+                    stack=None, surface="app", source=["navigation", "Title"])
         for change in (dict(v=True), dict(v=2), dict(extra=True), dict(id="../pin"),
                        dict(aliases=[]), dict(stack=["react", "react"]), dict(stack=["bogus"]),
+                       dict(source=["../bad", "title"]), dict(aliases=["x\u200b"]),
                        dict(direction="unknown"), dict(surface="any"), dict(aliases=[" "])):
             with self.assertRaises(ValueError):
-                s.metadata("  <!-- retrieval " + json.dumps(dict(base, **change)) + " -->")
+                s.metadata(dict(base, **change))
         with self.assertRaises(ValueError):
-            s.metadata("  <!-- retrieval " + json.dumps(base)[:-1] + ',"id":"pin"} -->')
+            json.loads(json.dumps(base)[:-1] + ',"id":"pin"}', object_pairs_hook=s.unique)
 
     def test_wire_limits(self):
         for raw in (b"{" * 16385, b"\xff", b'{"intent":"x","must":{},"must":{}}',
@@ -151,10 +205,18 @@ class TestSearch(unittest.TestCase):
             self.assertEqual(json.loads(proc.stdout), s.envelope(error="invalid_request"))
         cards = {k: dict(self.cards["pin"], id=k, use="á" * 600) for k in "abc"}
         response = s.bounded(s.search(self.q, cards))
-        self.assertEqual(len(response["results"]), 1)
+        self.assertEqual(response["results"][0]["id"], "a")
         self.assertLessEqual(len(s.encode(response)) + 1, 2400)
         cards["a"]["use"] *= 3
-        self.assertEqual(s.bounded(s.search(self.q, cards))["abstain"], "output_limit")
+        raw = s.search(self.q, cards)
+        raw["issues"] = [dict(id="x" * 3000)]
+        bounded = s.bounded(raw)
+        self.assertEqual(bounded["results"][0]["id"], "a")
+        self.assertEqual(bounded["results"][0]["source"], cards["a"]["source"])
+        self.assertTrue(bounded["issues"])
+        self.assertLessEqual(len(s.encode(bounded)) + 1, 2400)
+        raw["results"][0]["source"] = "z" * 3000
+        self.assertEqual(s.bounded(raw)["results"][0]["id"], "b")
         response = s.bounded(s.envelope(issues=[{"id": "a" * 3000}]))
         self.assertLessEqual(len(s.encode(response)) + 1, 2400)
 
@@ -172,6 +234,13 @@ class TestSearch(unittest.TestCase):
             self.assertEqual(json.loads(query().stdout), s.search(self.q, self.cards))
             table = root / "retrieval/corpus-v3.json"
             original = table.read_text(encoding="utf8")
+            for field, value in (("direction", "down"), ("stack", ["react"]),
+                                 ("aliases", ["mápá"]), ("id", "arc")):
+                rows = json.loads(original)
+                rows[0][field] = value
+                table.write_text(json.dumps(rows), encoding="utf8")
+                with self.assertRaises(ValueError):
+                    s.catalog(root)
             table.write_text(original.replace(
                 "Morphing menu", "Missing"), encoding="utf8")
             with self.assertRaisesRegex(ValueError, "morph"):

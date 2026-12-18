@@ -13,7 +13,6 @@ the project's `DESIGN.md`.
   above is your CSS to write and test.
   Avoid: expecting styled components; you bring all the CSS, which is the
   point and the cost.
-  <!-- retrieval {"v":1,"id":"base","surface":"app","stack":["react"],"aliases":["primitivos sem estilo","unstyled controls"],"direction":null} -->
 - **[Dice UI](https://diceui.com)** — accessible, shadcn-compatible
   primitives beyond the standard set: kanban, tables, editors, combobox,
   tags, sortable.
@@ -22,7 +21,6 @@ the project's `DESIGN.md`.
   Responsive: dashboard primitives are desktop-shaped by default; decide
   the mobile table/kanban behavior (stacked cards, snap columns) before
   adopting, not after the first phone review.
-  <!-- retrieval {"v":1,"id":"dice","surface":"app","stack":null,"aliases":["painel administrativo","kanban","tags","tabelas","sortable"],"direction":null} -->
 - **[mapcn](https://www.mapcn.dev/)** — a map component in the shadcn style.
   Use: delivery areas, store locators, service coverage — anywhere a map is
   information, not backdrop.
@@ -31,7 +29,6 @@ the project's `DESIGN.md`.
   tappable at 390 px.
   Avoid: decorative maps behind text; they fail the blur test and the
   contrast check at once.
-  <!-- retrieval {"v":1,"id":"map","surface":"app","stack":null,"aliases":["mapa","localizar lojas","área de entrega","store locator"],"direction":null} -->
 
 ## Responsive behavior is yours to define
 
