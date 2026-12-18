@@ -7,6 +7,21 @@ respect `prefers-reduced-motion`; never block the next tap. The more a screen
 is used, the less it moves — polish lives at first use and at the peak-end
 moment.
 
+## State feedback and origin awareness
+
+- **Causal feedback across views:** briefly highlight the affected item or
+  connection when an event changes it elsewhere. Keep the result readable
+  in words; do not steal focus or move the viewport. With reduced motion,
+  use the final static state or a stable outline, not a line frozen mid-draw.
+- **Origin-aware overlays:** align a popover's transform origin with its
+  actual attachment edge, including when collision handling flips it.
+  A sheet enters from its own viewport edge. Neither change alters focus
+  or dismissal behavior.
+- Prefer the project ease-out. When no token exists,
+  `cubic-bezier(0.23, 1, 0.32, 1)` is one option to evaluate. Press styling
+  starts immediately; a 120 ms transition is a starting point if it fits
+  the project budget.
+
 ## Touch has no hover
 
 Every effect is chosen per input type, not per screen size alone:

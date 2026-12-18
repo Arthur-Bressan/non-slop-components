@@ -119,7 +119,9 @@ requires explicit user approval for that specific action.
 - **[Kokonut UI](https://kokonutui.com/)** — open source AI-chat and animated
   components with Tailwind. (Also circulated under the misheard name
   "Coconut UI"; same library.)
-  Use: chat/support interfaces and animated controls.
+  Use: chat/support interfaces and animated controls. Reuse an existing
+  composer first. For mention suggestions, see the composer pattern in
+  [Primitives](primitives.md).
   Avoid: adopting it only for cards and buttons other entries do better.
 - **[Skiper UI](https://skiper-ui.com)** — uncommon interactive components
   for shadcn/Motion; paid Pro tier.

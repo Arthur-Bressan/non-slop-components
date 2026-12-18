@@ -52,6 +52,33 @@ that decision is yours, per component, before coding:
   drag handles sized for fingers, and a non-drag way to move items (menu
   action) — drag alone excludes too many hands.
 
+## Spatial, canvas, and graph views
+
+- **Semantic zoom:** change the information, not just its scale. At detail,
+  show actionable labels and metadata. At overview, remove secondary text
+  before it becomes illegible. At wider overview show stable, labeled
+  groups if they exist. Pick thresholds from legibility and density tests
+  (scale factors like 0.65 and 0.4 are examples, not defaults).
+- If the grid repeats, render it from the viewport and camera transform
+  rather than scaling a large DOM plane. Fit the selection to the area
+  left after panel, sheet, rail and safe-area insets. Keep selection across
+  zoom levels. Test fit and navigation without a pointer as well; supply
+  accessible list or equivalent controls if the canvas cannot expose them.
+
+## Composer mentions and contextual commands
+
+Reuse the project's editor and suggestion primitive. Provide a named
+listbox and a touch-sized, labeled trigger such as an @ button. Keep editing
+focus in the composer and expose the active suggestion to assistive
+technology. While a suggestion is active, use Arrow keys to navigate,
+Enter to select, and Escape to dismiss without clearing the draft. Keep
+Tab in the normal focus order; a non-modal popup never traps focus.
+Preserve ordinary editing, newline, send, and IME composition behavior.
+
+Render mentions with a recognizable cue beyond color. Test keyboard and
+touch selection, no results, dismissal and reopening, and a short viewport
+with the software keyboard open.
+
 ## Tokens are part of the foundation
 
 Whatever the library, the project owns its tokens and every copied component

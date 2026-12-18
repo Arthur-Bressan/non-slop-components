@@ -37,7 +37,7 @@ and pick by need, not by novelty:
   (app navigation is thumb-first; site navigation may have character — do
   not mix the two).
 - A component library or a specific control → `references/component-libraries.md`
-- Unstyled primitives, tables, kanban, combobox → `references/primitives.md`
+- Unstyled primitives, tables, kanban, combobox, @mentions, spatial views → `references/primitives.md`
 - Landing sections, hero, pricing, marketing blocks → `references/blocks-and-landing.md`
 - Animation, micro-interactions, backgrounds → `references/effects-and-motion.md`
 - Looking at real products before designing → `references/inspiration.md`
@@ -76,6 +76,11 @@ For each component, state:
   `DESIGN.md` may set a higher floor), and no information or action
   available only on hover — hover does not exist on touch.
 
+For a dense workspace, set a chrome budget before laying out persistent
+controls. Keep the primary work surface and essential controls usable in a
+short window. Fit content to the remaining area when a rail, panel, or
+sheet takes space. Compact bars are a workspace choice, not a landing rule.
+
 The reference files carry the per-category version of this (navigation
 transforms, block stacking, hover equivalents). If the project's
 `DESIGN.md` declares breakpoints and per-range behavior, it wins over the
@@ -88,7 +93,9 @@ ships, apply the project's tokens: colors (signal color only for action or
 the one thing that must be seen), radii (nested radius `r = max(0, R − P)`, only where
 corners actually nest), typography roles and line-height (body 1.5, subtitle
 1.25, small title 1.0, display 0.9 as a starting scale), spacing, and shadow
-tinted toward the surface color, never flat gray on color. Remove the demo's
+tinted toward the surface color, never flat gray on color. Use tabular numerals where changing or comparable figures must stay aligned.
+Try balanced short titles or prettier paragraph wrapping only after
+checking the actual copy and widths. Remove the demo's
 copy, logos, and placeholder data. If the component cannot survive
 re-tokenizing, it was decoration, not a component — pick another.
 
@@ -116,6 +123,8 @@ Two checks, every screen:
   weight, spacing, position — or was the signal color doing all the work?
 - **Blur test:** blur the screen. Can you tell where to look first, second,
   third? If everything shouts at the same volume, nothing is hierarchy.
+  In workspaces, structural hierarchy should also read through shape,
+  indentation, or weight, not tiny badges.
 
 Also verify, at real sizes — **390×844 and a short window** (small height,
 keyboard open), not just a dragged browser corner: primary action reachable
@@ -123,7 +132,9 @@ by thumb on mobile and never only at the end of a scroll; touch targets at
 least 44×44 px (or the project's `DESIGN.md` floor if higher); nothing essential hidden, clipped, or hover-only at mobile
 width; the desktop range checked too, not assumed; text contrast passes
 WCAG AA on the actual background (check the pair, don't assume); state is
-written in words, not only in color.
+written in words, not only in color. Where relevant, verify empty and
+filtered no-results, disable dependent actions without valid input, and
+make blocked/error distinct from waiting with words and a non-color cue.
 
 Every check here needs evidence in the report — a screenshot or a
 measurement (a width, a contrast ratio, a computed size). Any check that
@@ -174,6 +185,12 @@ Each rule has an alternative; "don't" alone produces timid UI.
   squeezed into a hamburger nobody opens). Alternative: design the mobile
   range on its own terms — bottom navigation, bottom sheet, one column,
   primary action under the thumb — then let desktop expand it.
+- **Oversized editorial header in a workspace.** Alternative: put recurring
+  controls in a compact toolbar or a peripheral area. Save taller headers
+  for screens whose job is reading.
+- **Redundant destinations for the same task.** Alternative: use a shared
+  view, filter and visible selection, unless the destinations serve
+  distinct tasks.
 - **Urgency by color alone** (red text, red badge). Alternative: urgency in
   words with a real deadline, or not at all.
 
