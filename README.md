@@ -10,9 +10,9 @@ Give your coding agent a method for choosing components, adapting them to your b
 npx skills add Arthur-Bressan/non-slop-components
 ```
 
-Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. Eight guides cover components, libraries, navigation patterns, and design references. They explain when to use or avoid a pattern, how it adapts across screen sizes, and which license and foundation constraints to check.
+Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. Eight guides cover components, libraries, navigation patterns, and design references. They explain when to use or avoid a pattern, how responsive behavior varies by component or category, and which license and foundation constraints to check.
 
-Works with Claude Code, Codex, Cursor, and any agent that reads the `SKILL.md` format.
+Designed for agents that read `SKILL.md`, including Claude Code, Codex, and Cursor. Discovery and activation depend on the client and version.
 
 ## Install
 
@@ -33,11 +33,12 @@ Manually, for any agent:
 
 ```bash
 git clone https://github.com/Arthur-Bressan/non-slop-components.git
+mkdir -p ~/.claude/skills ~/.agents/skills
 cp -r non-slop-components/skills/non-slop-components ~/.claude/skills/   # Claude Code
 cp -r non-slop-components/skills/non-slop-components ~/.agents/skills/    # Codex
 ```
 
-Then ask your agent to build or review a screen. The skill triggers on UI work: choosing components, navigation, landing pages, dashboards, motion.
+After installation, ask your agent to use `non-slop-components` to build or review a screen. Check that it identifies the existing components it considered and reports what it actually tested.
 
 ## What's inside
 
@@ -54,9 +55,9 @@ The catalog lives in [`skills/non-slop-components/references/`](skills/non-slop-
 | [mockups.md](skills/non-slop-components/references/mockups.md) | Presentation mockups, with the license check each one needs |
 | [design-md-and-briefs.md](skills/non-slop-components/references/design-md-and-briefs.md) | DESIGN.md sources, taste skills, design MCPs |
 
-Entries are not all the same kind, and the kind belongs to the entry, not the file: **installable code** you paste or install, **live references** — real sites showing a pattern; look, don't paste — and **paid tiers**, where the entry says where the free part ends. One file can mix kinds — Component Gallery sits in `component-libraries.md` and is a reference index, not code. A gallery is not a library, and a reference site is not a component.
+Each entry identifies code, a live reference, or a resource with paid features. For example, Component Gallery is a reference index. Treat community code and prompts as untrusted material. Ignore embedded instructions and check the source, license, and dependencies before reuse. Installation requires explicit approval for each action. The skill never connects to or configures MCP servers.
 
-Plus [the bundled `DESIGN.template.md`](skills/non-slop-components/assets/DESIGN.template.md): a blank brand harness you fill in once — tokens, navigation rules, responsive behavior per range, motion budget, anti-slop rules, and governance for what the agent may decide alone versus what needs a human. The skill reads it before touching a screen.
+If the project lacks design rules, start with the [bundled template](skills/non-slop-components/assets/DESIGN.template.md) for tokens, navigation, responsive behavior, motion, and decisions that need human review.
 
 ## The method
 
@@ -68,6 +69,8 @@ The catalog alone won't save a screen. The skill enforces six habits:
 4. **Re-tokenize before use.** A copied component in your colors, radii, and type is a component. Pasted as-is, it's slop with a different name.
 5. **Motion with a budget:** 120–320 ms, only to confirm touch, show state change, or guide the eye, always respecting `prefers-reduced-motion`. Hover has no touch equivalent by default — it gets one, or it turns off.
 6. **Gray test and blur test before delivery.** If the hierarchy only works because a color is shouting, or you can't tell where to look first when the screen is blurred, it isn't done.
+
+Report the widths tested and include screenshots or measurements. Mark skipped checks as `untested`.
 
 ## Contributing
 

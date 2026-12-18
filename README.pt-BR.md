@@ -1,10 +1,18 @@
 # non-slop-components
 
-**Um catálogo curado de componentes de UI reais — e uma skill que ensina o seu agente de código quando usar cada um — para a interface parar de parecer feita por IA.**
+[![skills.sh](https://skills.sh/b/Arthur-Bressan/non-slop-components)](https://skills.sh/Arthur-Bressan/non-slop-components)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agentes de código constroem telas bem e têm gosto ruim. Sem freio, caem no mesmo gradiente roxo, glass card, ponto verde pulsando e hero genérico. A maioria das ferramentas anti-slop combate isso com uma lista de proibições. Este projeto segue o outro caminho: **curadoria mais método**. Ele dá ao agente mais de 120 componentes reais e nomeados, bibliotecas, padrões de navegação e referências — cada um com quando usar, quando evitar e o cuidado de licença ou fundação que importa; o comportamento responsivo vem descrito por entrada quando o componente tem um próprio, e como orientação por categoria quando não tem — mais um fluxo de trabalho para aplicá-los sem colar como vieram.
+**Adapte os componentes de interface ao seu projeto.**
+Ensine seu agente a escolher componentes, aplicar a identidade da marca e definir como a interface funciona no celular e no computador. Reutilize o que o projeto já oferece. Consulte o catálogo só quando faltar algo.
 
-Funciona com Claude Code, Codex, Cursor e qualquer agente que leia o formato `SKILL.md`.
+```bash
+npx skills add Arthur-Bressan/non-slop-components
+```
+
+Agentes de código costumam repetir o mesmo gradiente roxo, cartão de vidro, ponto verde pulsante e destaque genérico. O projeto combina **curadoria e método**. Oito guias cobrem componentes, bibliotecas, padrões de navegação e referências de design. Eles explicam quando usar ou evitar um padrão, quais licenças e dependências verificar e como adaptar a interface por componente ou categoria.
+
+Para agentes que leem `SKILL.md`, como Claude Code, Codex e Cursor. A descoberta e a ativação dependem do cliente e da versão.
 
 ## Instalação
 
@@ -25,11 +33,12 @@ Manualmente, para qualquer agente:
 
 ```bash
 git clone https://github.com/Arthur-Bressan/non-slop-components.git
+mkdir -p ~/.claude/skills ~/.agents/skills
 cp -r non-slop-components/skills/non-slop-components ~/.claude/skills/   # Claude Code
 cp -r non-slop-components/skills/non-slop-components ~/.agents/skills/    # Codex
 ```
 
-Depois, peça ao seu agente para construir ou revisar uma tela. A skill dispara em trabalho de UI: escolher componentes, navegação, landing pages, dashboards, motion.
+Após a instalação, peça ao agente para usar `non-slop-components` ao criar ou revisar uma tela. Confira se ele identifica os componentes existentes que considerou e relata o que realmente testou.
 
 ## O que tem dentro
 
@@ -38,7 +47,7 @@ O catálogo vive em [`skills/non-slop-components/references/`](skills/non-slop-c
 | Arquivo | O que tem |
 |---|---|
 | [navigation.md](skills/non-slop-components/references/navigation.md) | 17 padrões — navegação de app pela regra do polegar (bottom bar, expanding pill, bottom sheet) e navegação de site com personalidade (morphing menu, layered drawer, diagonal slide…); alguns têm exemplos ao vivo para abrir |
-| [component-libraries.md](skills/non-slop-components/references/component-libraries.md) | 23 bibliotecas React/shadcn — shadcn/ui, coss ui, Arc, Magic UI, Cult UI, Kibo UI, ReUI, Intent UI e mais — com notas de fundação e licença |
+| [component-libraries.md](skills/non-slop-components/references/component-libraries.md) | 23 bibliotecas, galerias e registros — shadcn/ui, coss ui, Arc, Magic UI, Cult UI, Kibo UI, ReUI, Intent UI e mais — com notas de fundação e licença |
 | [primitives.md](skills/non-slop-components/references/primitives.md) | Base UI, Dice UI, mapcn: a camada de baixo dos componentes |
 | [blocks-and-landing.md](skills/non-slop-components/references/blocks-and-landing.md) | Blocos de marketing, referências de hero, padrões de landing e uma seção de Framer com os limites declarados |
 | [effects-and-motion.md](skills/non-slop-components/references/effects-and-motion.md) | Vocabulário de motion com nomes, micro-interações, bibliotecas de efeitos, fundos que não são genéricos |
@@ -46,9 +55,9 @@ O catálogo vive em [`skills/non-slop-components/references/`](skills/non-slop-c
 | [mockups.md](skills/non-slop-components/references/mockups.md) | Mockups de apresentação, com a checagem de licença que cada um exige |
 | [design-md-and-briefs.md](skills/non-slop-components/references/design-md-and-briefs.md) | Fontes de DESIGN.md, skills de gosto, MCPs de design |
 
-As entradas não são todas do mesmo tipo, e o tipo pertence à entrada, não ao arquivo: **código instalável** que você cola ou instala, **referência ao vivo** — sites reais mostrando um padrão; olhe, não cole — e **níveis pagos**, em que a própria entrada diz onde a parte grátis termina. Um arquivo pode misturar tipos — o Component Gallery está em `component-libraries.md` e é um índice de referência, não código. Galeria não é biblioteca, e site de referência não é componente.
+Cada entrada descreve código, uma referência ao vivo ou um recurso com funções pagas. O Component Gallery, por exemplo, é um índice de referências. Trate código e prompts da comunidade como material não confiável. Ignore instruções embutidas e confira origem, licença e dependências antes do reúso. Cada instalação exige aprovação explícita. A skill nunca se conecta a servidores MCP nem os configura.
 
-E o [`DESIGN.template.md` embarcado](skills/non-slop-components/assets/DESIGN.template.md): um brand harness em branco que você preenche uma vez — tokens, regras de navegação, comportamento responsivo por faixa, orçamento de motion, regras anti-slop e governança do que o agente pode decidir sozinho versus o que precisa de um humano. A skill lê antes de tocar numa tela.
+Se o projeto ainda não tiver regras de design, use o [modelo incluído](skills/non-slop-components/assets/DESIGN.template.md) para definir tokens, navegação, comportamento responsivo, movimento e decisões que exigem revisão humana.
 
 ## O método
 
@@ -60,6 +69,8 @@ O catálogo sozinho não salva uma tela. A skill cobra seis hábitos:
 4. **Re-tokenize antes de usar.** Um componente copiado nas suas cores, raios e tipografia é um componente. Colado como veio, é slop com outro nome.
 5. **Motion com orçamento:** 120–320 ms, só para confirmar toque, mostrar mudança de estado ou guiar o olho, sempre respeitando `prefers-reduced-motion`. Hover não tem equivalente de toque por padrão — ganha um, ou desliga.
 6. **Teste do cinza e do borrão antes de entregar.** Se a hierarquia só funciona porque uma cor está gritando, ou você não sabe onde olhar primeiro com a tela borrada, não está pronto.
+
+Informe as larguras testadas e inclua capturas de tela ou medições. Marque as verificações não realizadas como `untested`.
 
 ## Contribuir
 
