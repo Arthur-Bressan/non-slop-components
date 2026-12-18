@@ -46,11 +46,11 @@ color alone. No new color without a human decision (see Governance).
 
 ### Shape and space
 
-- Radius scale: [e.g. 8 / 12 / 16 / 24]. Nested radius `r = R − P` only
-  where corners actually nest.
+- Radius scale: [e.g. 8 / 12 / 16 / 24]. Nested radius `r = max(0, R − P)`,
+  only where corners actually nest.
 - Spacing scale: [e.g. 4 / 8 / 12 / 16 / 24 / 32]
 - Shadow: tinted toward [brand color], never flat gray on color. [values]
-- Touch targets: minimum 48×48 px.
+- Touch targets: minimum 44×44 px [raise the floor here if your product needs more].
 
 ## 3. Navigation
 
@@ -64,7 +64,7 @@ color alone. No new color without a human decision (see Governance).
 
 ## 4. Responsive behavior
 
-Breakpoints: mobile < [640] px · tablet [640–1024] px · desktop > [1024] px
+Breakpoints: mobile < [640] px · tablet [640–1023] px · desktop ≥ [1024] px
 [adjust to the project's framework and record the values here].
 
 | Decision | Mobile | Tablet | Desktop |
@@ -77,7 +77,7 @@ Breakpoints: mobile < [640] px · tablet [640–1024] px · desktop > [1024] px
 
 - What collapses: [list]. What disappears: [list — nothing essential].
   What transforms: [dialog → sheet, sidebar → bottom bar, …].
-- Touch targets: minimum [48×48] px on touch ranges. No action or
+- Touch targets: minimum [44×44] px on touch ranges. No action or
   information available only on hover.
 - Type: fluid display sizes via `clamp()` [range]; body ≥16 px on mobile.
 - Media: `aspect-ratio` reserved at every width; no layout jump on load.
@@ -104,8 +104,8 @@ Breakpoints: mobile < [640] px · tablet [640–1024] px · desktop > [1024] px
   React Aria — one only].
 - Every copied component is re-tokenized (color, radius, type, spacing)
   before it ships. Pasted as-is = rejected in review.
-- Before adding a library: check license, paywall boundary, foundation.
-  Prefer what the project already uses.
+- Reuse from the project before reaching for a new library. When adding
+  one: check license, paywall boundary, foundation.
 - Catalog for choosing: non-slop-components
   (`skills/non-slop-components/references/`).
 
@@ -139,12 +139,15 @@ Prohibitions with alternatives. Add yours as corrections repeat.
 - [ ] Motion inside budget, reduced-motion respected.
 - [ ] State written in words, not only color.
 - [ ] Copy checked: no invented numbers, prices, or claims.
+- [ ] Every check above carries evidence — a screenshot or a measurement —
+      or is marked `untested` if it was not executed, browser or not.
 - [ ] Report written (below).
 
 ## 9. Report per screen
 
 Every delivered screen comes with: components chosen and from where,
-responsive behavior per range and widths tested, tokens applied, motion
+responsive behavior per range, widths tested, evidence for each check
+(or `untested` for any check not executed), tokens applied, motion
 added (what, duration, why), gray/blur test result, and open
 decisions for a human. No report = incomplete delivery.
 
