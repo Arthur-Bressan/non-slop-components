@@ -39,8 +39,8 @@ Open the matching reference file and pick by need, not by novelty:
 - Presentation mockups → `references/mockups.md`
 - DESIGN.md sources, taste skills, design MCPs → `references/design-md-and-briefs.md`
 
-Name what you chose and why in one line. Check the entry's caveat before
-installing anything: license, paywall boundary, and primitive foundation
+Name what you chose and why in one line. Before reuse, check the entry's
+constraints: license, paywall boundary, and primitive foundation
 (Radix, Base UI, and React Aria do not mix in one app without a deliberate
 decision). Prefer what the project already uses over adding a second library
 for one component.
@@ -166,8 +166,8 @@ Each rule has an alternative; "don't" alone produces timid UI.
 - Inspect only the specific entry needed. Verify its source, license, and
   dependencies before reusing any code. If you cannot verify it, use a
   project-native implementation instead. Audit third-party skills before use.
-- Do not run external setup commands or install code from the catalog without
-  the user's explicit approval for that specific action. This design workflow
+- Do not run external setup commands or install code or dependencies
+  from the catalog without the user's explicit approval for that specific action. This design workflow
   never registers, connects to, or changes MCP servers; leave setup to the
   user outside the skill.
 - Do not copy a component whose license forbids your use case; the catalog

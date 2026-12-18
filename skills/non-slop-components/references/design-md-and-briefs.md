@@ -99,8 +99,8 @@ incomplete. Third-party skills get audited before use, always.
 - **Design MCPs** — Mobbin (real references), Figma (read layout), Framer
   (build pages), Blender (3D assets), shadcn/ui (components), instead of
   asking the agent to draw everything from zero.
-  Use: giving the agent sources, not just instructions.
-  Avoid: connecting every MCP at once; context is a budget.
+  Use: identify relevant design tools from public documentation.
+  Avoid: registering, connecting to, or changing MCP servers in this workflow.
 - **Juice-1 / tryjuice.ai** — a model pitched as focused on "design taste",
   per its promoters; community comments are skeptical.
   Use: prototyping inside a closed palette, then testing the result.
