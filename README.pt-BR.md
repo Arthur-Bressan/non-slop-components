@@ -10,9 +10,9 @@ projeto alcançar quem usa essas ferramentas no mundo todo). Resumo:
 - **Instalar:** `npx skills add Arthur-Bressan/non-slop-components`, ou no
   Claude Code: `/plugin marketplace add Arthur-Bressan/non-slop-components` e
   `/plugin install non-slop-components`.
-- **O que tem:** mais de 120 componentes, bibliotecas, padrões de navegação e
-  referências em `skills/non-slop-components/references/`, cada um com quando
-  usar, quando evitar e o cuidado de licença/fundação.
+- **O que tem:** oito guias em `skills/non-slop-components/references/` sobre
+  componentes, bibliotecas, navegação e outras referências, com dicas de
+  uso e cuidados com licenças e compatibilidade.
 - **Método:** ler o `DESIGN.md` do projeto, escolher componente pelo nome,
   definir o comportamento responsivo por faixa (o que vira bottom sheet,
   drawer ou some entre celular e desktop), re-tokenizar antes de usar,

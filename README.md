@@ -10,7 +10,7 @@ Give your coding agent a method for choosing components, adapting them to your b
 npx skills add Arthur-Bressan/non-slop-components
 ```
 
-Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. It gives the agent 120+ real, named components, libraries, navigation patterns, and references — each with when to use it, when to avoid it, the responsive behavior it needs per range (what transforms, collapses, or disappears between phone and desktop), and the license or foundation caveat that matters — plus a workflow for applying them without pasting them in unchanged.
+Coding agents are good at building screens and bad at taste. Left alone, they reach for the same purple gradient, glass card, pulsing green dot, and generic hero every time. Most anti-slop tools fight this with a list of prohibitions. This project takes the other route: **curation plus method**. Eight guides cover components, libraries, navigation patterns, and design references. They explain when to use or avoid a pattern, how it adapts across screen sizes, and which license and foundation constraints to check.
 
 Works with Claude Code, Codex, Cursor, and any agent that reads the `SKILL.md` format.
 
@@ -46,7 +46,7 @@ The catalog lives in [`skills/non-slop-components/references/`](skills/non-slop-
 | File | What's in it |
 |---|---|
 | [navigation.md](skills/non-slop-components/references/navigation.md) | 17 patterns — thumb-first app navigation (bottom bar, expanding pill, bottom sheet) and site navigation with character (morphing menu, layered drawer, diagonal slide…); some include live examples to open |
-| [component-libraries.md](skills/non-slop-components/references/component-libraries.md) | 23 React/shadcn libraries — shadcn/ui, coss ui, Arc, Magic UI, Cult UI, Kibo UI, ReUI, Intent UI and more — with foundation and license notes |
+| [component-libraries.md](skills/non-slop-components/references/component-libraries.md) | 23 libraries, galleries, and registries — shadcn/ui, coss ui, Arc, Magic UI, Cult UI, Kibo UI, ReUI, Intent UI and more — with foundation and license notes |
 | [primitives.md](skills/non-slop-components/references/primitives.md) | Base UI, Dice UI, mapcn: the layer under the components |
 | [blocks-and-landing.md](skills/non-slop-components/references/blocks-and-landing.md) | Marketing blocks, hero references, landing patterns, and a Framer section with its limits stated |
 | [effects-and-motion.md](skills/non-slop-components/references/effects-and-motion.md) | Motion vocabulary with names, micro-interactions, effect libraries, backgrounds that aren't generic |
