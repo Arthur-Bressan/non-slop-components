@@ -1,7 +1,7 @@
 # Component libraries
 
 Most of these are copy-paste React/Tailwind registries in the shadcn/ui
-ecosystem. Two rules before installing anything:
+ecosystem. Before installing anything, check the following.
 
 1. **One primitive foundation per app.** Radix, Base UI, and React Aria are
    different layers; mixing them means two focus systems, two overlay

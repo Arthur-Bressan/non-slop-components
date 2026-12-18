@@ -6,10 +6,9 @@ novelty is spent on micro-interaction. **Site navigation** may have character:
 drawers and morphs are welcome on landing pages and portfolios, and forbidden
 in a checkout or order flow. Pick from the right half.
 
-The ten site patterns below each link to a live site that ships the pattern —
-open it and use the menu; that is the reference. Live sites change, so if the
-effect isn't obvious, open the site's menu first. The set was collected by
-Kopp (@kopp) as "10 navigation ideas that are not AI-slop".
+Some site patterns below link to live examples. Sites change, so open the
+menu to check how the interaction works today. These patterns draw on
+Kopp (@kopp)’s collection "10 navigation ideas that are not AI-slop".
 
 ## Responsive behavior
 
