@@ -72,6 +72,8 @@ The catalog alone won't save a screen. The skill enforces six habits:
 
 Report the widths tested and include screenshots or measurements. Mark skipped checks as `untested`.
 
+For optional offline EN/PT lookup from a repository checkout, see the [lexical search guide](retrieval/README.md).
+
 ## Contributing
 
 One component per pull request, with the official link, when to use it, when to avoid it, and any license or foundation caveat. Details in [CONTRIBUTING.md](CONTRIBUTING.md). Curation is the product: entries that are just "another animated card gallery" will be declined with thanks.

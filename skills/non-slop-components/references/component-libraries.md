@@ -36,11 +36,13 @@ Counts and prices below are the projects' own claims unless marked verified.
   component's small-screen behavior, because the code is yours.
   Avoid: treating its default theme as your design. The default look is the
   most recognizable slop in production today.
+  <!-- retrieval {"v":1,"id":"shadcn","surface":null,"stack":["react","tailwind"],"aliases":["base react tailwind","copy paste"],"direction":null} -->
 - **[Animate UI](https://animate-ui.com)** — shadcn components with animation
   built in, installed in one command.
   Use: alongside shadcn/ui when a control needs motion that respects the
   120–320 ms budget.
   Avoid: animating every control; frequency of use is the brake.
+  <!-- retrieval {"v":1,"id":"animate","surface":null,"stack":null,"aliases":["controles animados shadcn","animated controls"],"direction":null} -->
 - **[Arc](https://uiarc.dev/)** — optional design reference for React
   components and micro-interactions (open/close timing, submenus that stay
   open on the diagonal). Free core, paid Pro, per its site.
@@ -49,6 +51,7 @@ Counts and prices below are the projects' own claims unless marked verified.
   Use: menus and micro-interactions where a better prompt can't fix
   milliseconds.
   Avoid: as a second base next to shadcn/ui; pick one source of truth.
+  <!-- retrieval {"v":1,"id":"arc","surface":null,"stack":["react"],"aliases":["tempo de submenu","submenu timing","diagonal pointer"],"direction":null} -->
 - **[coss ui](https://coss.com/ui)** — formerly Origin UI; ~500 components on
   Base UI + Tailwind, designed to work well in AI-assisted workflows, per its
   site. Standout: the
@@ -59,6 +62,7 @@ Counts and prices below are the projects' own claims unless marked verified.
   Avoid: dropping it into a Radix-based app without deciding to switch
   foundations; it is Base UI and Tailwind v4 — check `components.json` and
   your Tailwind version, and test one component in isolation first.
+  <!-- retrieval {"v":1,"id":"coss","surface":"app","stack":["base-ui","tailwind-v4"],"aliases":["otp field","código de verificação","dígitos","verification code"],"direction":null} -->
 
 ## Galleries and copy-paste sources
 
@@ -135,6 +139,7 @@ requires explicit user approval for that specific action.
   interactive charts.
   Use: dashboards and admin panels.
   Avoid: marketing pages; chart chrome is not decoration.
+  <!-- retrieval {"v":1,"id":"chart","surface":"app","stack":null,"aliases":["gráficos interativos","gráficos de painel","interactive charts"],"direction":null} -->
 
 ## Registries that fill shadcn's gaps
 

@@ -40,6 +40,7 @@ Every effect is chosen per input type, not per screen size alone:
   Responsive: check each primitive at 390 px and with touch — several
   gallery effects assume a cursor; keep the press equivalent, drop the
   hover dependency.
+  <!-- retrieval {"v":1,"id":"motion","surface":null,"stack":["motion","tailwind"],"aliases":["microanimações","motion tailwind"],"direction":null} -->
 - **Named motion vocabulary** — rolling numbers, stagger (30–50 ms between
   items), exaggeration, shared element, origin awareness, morph, scroll snap,
   squash and stretch, rubber banding, labour illusion, Doherty threshold
@@ -63,6 +64,7 @@ Every effect is chosen per input type, not per screen size alone:
   color lives.
   Use: the one primary action per screen.
   Avoid: hover-only detail on mobile, and details on secondary actions.
+  <!-- retrieval {"v":1,"id":"press","surface":null,"stack":null,"aliases":["confirmação visual","clique em botão","feedback ao pressionar","click feedback"],"direction":null} -->
 - **[Effect Atlas](https://effectatlas.com/)** — cursor/hover/menu/scroll
   effects with ready-to-paste code (53 effects per its site).
   Caveat: source-available, not open source — free use including client work
@@ -87,6 +89,7 @@ Every effect is chosen per input type, not per screen size alone:
   Avoid: the rest of the generic-background shelf — thermal gradients,
   particle fields, refracted glass, water ripples, grass texture — in
   product screens. Blueprint grids belong to portfolio/dev contexts.
+  <!-- retrieval {"v":1,"id":"contours","surface":"site","stack":null,"aliases":["curvas de nível","linhas de contorno","contour texture"],"direction":null} -->
 - **Less-flat backgrounds** — retro stripes, pinball machine, glacial ice,
   paper cutouts, brushed steel, sci-fi city, miniature world, satellite
   terrain, glazed porcelain, wireframe, cell membranes, lunar surface, thick
