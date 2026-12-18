@@ -26,7 +26,8 @@ snapshot of `main` plus notes, not a build with artifacts.
 2. Update `CHANGELOG.md`: rename `[Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`
    and leave a fresh, empty `[Unreleased]` section above it.
 3. Bump `version` in `.claude-plugin/plugin.json` to `X.Y.Z`.
-4. Commit (e.g. `Release vX.Y.Z`) and push to `main`.
+4. Submit the version and changelog as a pull request. Merge after review and CI,
+   then identify the exact release commit on `main`.
 5. Create and push the tag:
 
    ```bash
@@ -38,14 +39,16 @@ snapshot of `main` plus notes, not a build with artifacts.
    the maintainer (repository admin, bypass actor) can do this.
 6. The `Release` workflow runs on the tag push: it extracts the
    `## [X.Y.Z]` section of `CHANGELOG.md` and publishes a GitHub Release
-   titled with the tag, using those notes verbatim.
+   titled with the tag, using those notes verbatim. The tag commit must be on
+   `main`; prerelease tags publish as prereleases.
 7. Verify the release page: notes match the changelog section, tag points at
    the release commit, `plugin.json` version matches.
 
 ## Failure and rollback
 
 - The workflow refuses to publish if the tag is not strict SemVer, the
-  changelog has no matching `## [X.Y.Z]` section, or the section is empty.
+  tag does not point to a commit on `main`, the plugin version does not
+  match, or the changelog has no matching `## [X.Y.Z]` section, or the section is empty.
   Nothing partial is created: fix the changelog, delete the mistyped tag
   (possible only for the maintainer bypass while the tag ruleset is active),
   and repeat from step 2 with a corrected changelog.

@@ -6,17 +6,50 @@ Usage: release_notes.py vX.Y.Z
 
 Rules enforced here (see RELEASE.md):
 - The tag must be strict SemVer after the leading "v".
+- The plugin manifest version must equal the tag without its leading v.
 - The changelog must have a "## [X.Y.Z]" section (a trailing date is allowed).
 - The section must be non-empty. Failures exit 1 with an actionable message
   so a release never ships with empty or invented notes.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SEMVER = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+NUMBER = r"(?:0|[1-9][0-9]*)"
+IDENTIFIERS = r"[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*"
+SEMVER = re.compile(
+    rf"v{NUMBER}\.{NUMBER}\.{NUMBER}(?:-(?P<pre>{IDENTIFIERS}))?"
+    rf"(?:\+{IDENTIFIERS})?"
+)
+
+
+def is_release_tag(tag):
+    match = SEMVER.fullmatch(tag)
+    if not match:
+        return False
+    parts = match["pre"].split(".") if match["pre"] else ()
+    return all(not (part.isdigit() and len(part) > 1 and part[0] == "0") for part in parts)
+
+
+def check_plugin_version(version):
+    manifest = ROOT / ".claude-plugin" / "plugin.json"
+    try:
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: cannot read .claude-plugin/plugin.json: {exc}", file=sys.stderr)
+        return False
+    actual = data.get("version") if isinstance(data, dict) else None
+    if actual != version:
+        print(
+            f"ERROR: .claude-plugin/plugin.json version {actual!r} does not match tag v{version}.",
+            file=sys.stderr,
+        )
+        return False
+    return True
+
 
 
 def main():
@@ -24,10 +57,12 @@ def main():
         print(f"usage: {sys.argv[0]} vX.Y.Z", file=sys.stderr)
         return 1
     tag = sys.argv[1]
-    if not SEMVER.match(tag):
+    if not is_release_tag(tag):
         print(f"ERROR: tag '{tag}' is not strict SemVer (expected vX.Y.Z with optional -prerelease/+build).", file=sys.stderr)
         return 1
     version = tag[1:]
+    if not check_plugin_version(version):
+        return 1
 
     changelog = ROOT / "CHANGELOG.md"
     if not changelog.exists():
