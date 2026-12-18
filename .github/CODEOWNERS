@@ -1,0 +1,3 @@
+# Default owner for every path (single-maintainer repository). Add more
+# specific rules above this line if co-maintainers or teams join.
+* @Arthur-Bressan
