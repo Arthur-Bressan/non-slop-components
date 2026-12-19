@@ -7,6 +7,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 import search as s
+import benchmark
 
 
 class TestSearch(unittest.TestCase):
@@ -284,6 +285,54 @@ class TestSearch(unittest.TestCase):
             with table.open("a", encoding="utf8") as out:
                 out.write(table.read_text(encoding="utf8").splitlines()[4] + "\n")
             self.assertEqual(json.loads(query().stdout)["error"], "catalog_unavailable")
+
+
+class TestPublicDiagnostic(unittest.TestCase):
+    def setUp(self):
+        self.rows = benchmark.load_rows("public-diagnostic-v3.jsonl")
+        self.by_id = {row["id"]: row for row in self.rows}
+        self.cards = s.catalog()
+        self.known = benchmark.load_rows("gold-v3.jsonl")
+
+    def test_direction_fixtures(self):
+        up = self.by_id["pub-09"]
+        self.assertIn("para cima", up["intent"])
+        self.assertEqual((up["must"], up["gold"], up["allowed"]), ({}, None, None))
+        diagonal = self.by_id["pub-12"]
+        self.assertNotIn("rather than", diagonal["intent"])
+        self.assertEqual(diagonal["must"]["direction"], "diagonal")
+        self.assertEqual(diagonal["gold"], "diagonal")
+
+    def test_exact_eligibility(self):
+        for key, allowed in (("pub-07", ["base", "arc"]), ("pub-11", ["down"]),
+                             ("pub-07", []), ("pub-07", ["base", "base"])):
+            with self.subTest(key=key, allowed=allowed):
+                row = self.by_id[key]
+                original = row["allowed"]
+                row["allowed"] = allowed
+                with self.assertRaises(ValueError):
+                    benchmark.validate_public(self.rows, self.cards, self.known)
+                row["allowed"] = original
+        self.by_id["pub-07"]["gold"] = None
+        self.by_id["pub-07"]["allowed"] = []
+        with self.assertRaises(ValueError):
+            benchmark.validate_public(self.rows, self.cards, self.known)
+
+    def test_empty_id(self):
+        for value in ("", "  ", None, 1):
+            with self.subTest(value=value):
+                self.rows[0]["id"] = value
+                with self.assertRaises(ValueError):
+                    benchmark.validate_public(self.rows, self.cards, self.known)
+
+    def test_duplicate_json_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.jsonl"
+            for line in ('{"id":"x","id":"y"}', '{"must":{"stack":"a","stack":"b"}}'):
+                with self.subTest(line=line):
+                    path.write_text(line, encoding="utf8")
+                    with self.assertRaises(ValueError):
+                        benchmark.load_rows(path)
 
 
 if __name__ == "__main__":

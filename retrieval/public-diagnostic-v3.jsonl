@@ -1,0 +1,24 @@
+{"id":"pub-01","family":"paraphrase","lang":"pt","intent":"Que solução mantém visíveis os ícones e recolhe as legendas enquanto deslizo a listagem?","must":{},"gold":"shrink","allowed":null}
+{"id":"pub-02","family":"paraphrase","lang":"pt","intent":"Preciso que a pessoa preencha um cadastro em várias telas, mostrando só um campo de cada vez","must":{},"gold":"question","allowed":null}
+{"id":"pub-03","family":"paraphrase","lang":"pt","intent":"Quero uma trama decorativa que lembre o relevo representado em cartas geográficas","must":{},"gold":"contours","allowed":null}
+{"id":"pub-04","family":"paraphrase","lang":"en","intent":"Where should buyers find the amount owed when the basket already has something in it?","must":{},"gold":"bag","allowed":null}
+{"id":"pub-05","family":"paraphrase","lang":"en","intent":"A visitor points at a chapter of the website menu and its illustration changes before they click","must":{},"gold":"morph","allowed":null}
+{"id":"pub-06","family":"paraphrase","lang":"en","intent":"The screen gets tall; keep the final action beside the user's thumb throughout the form","must":{},"gold":"pin","allowed":null}
+{"id":"pub-07","family":"stack-direction","lang":"pt","intent":"Primitivos sem aparência própria para montar nosso design system","must":{"stack":"react","surface":"app"},"gold":"base","allowed":["base"]}
+{"id":"pub-08","family":"stack-direction","lang":"pt","intent":"Campos curtos para digitar PIN de autenticação recebido por mensagem","must":{"stack":"base-ui","surface":"app"},"gold":"coss","allowed":["coss"]}
+{"id":"pub-09","family":"stack-direction","lang":"pt","intent":"Uma gaveta de navegação precisa deslocar o conteúdo da página para cima","must":{},"gold":null,"allowed":null}
+{"id":"pub-10","family":"stack-direction","lang":"en","intent":"Small animated transitions designed for utility-class styles","must":{"stack":"motion"},"gold":"motion","allowed":["motion"]}
+{"id":"pub-11","family":"stack-direction","lang":"en","intent":"I need React submenu pointer tolerance but my component must ship in Svelte","must":{"stack":"svelte"},"gold":null,"allowed":[]}
+{"id":"pub-12","family":"stack-direction","lang":"en","intent":"A site menu that slides the content toward a corner","must":{"surface":"site","direction":"diagonal"},"gold":"diagonal","allowed":["diagonal"]}
+{"id":"pub-13","family":"unverified","lang":"pt","intent":"Biblioteca de gráficos para um painel com dependências verificadas e nenhuma adicional","must":{"surface":"app","allowed_dependencies":[]},"gold":null,"allowed":[]}
+{"id":"pub-14","family":"unverified","lang":"pt","intent":"Painel inferior de filtros com foco documentado e operação por teclado verificada","must":{"focus":true,"keyboard":true},"gold":null,"allowed":[]}
+{"id":"pub-15","family":"unverified","lang":"pt","intent":"Indique uma biblioteca para o mapa com licença Apache-2.0 confirmada","must":{"license":"Apache-2.0"},"gold":null,"allowed":[]}
+{"id":"pub-16","family":"unverified","lang":"en","intent":"Animated controls that demonstrably honor the reduced motion setting","must":{"reduced_motion":true},"gold":null,"allowed":[]}
+{"id":"pub-17","family":"unverified","lang":"en","intent":"Suggest the OTP component only if the only runtime package is react","must":{"allowed_dependencies":["react"]},"gold":null,"allowed":[]}
+{"id":"pub-18","family":"unverified","lang":"en","intent":"A keyboard verified toolkit that integrates with Tailwind v4 for verification entry","must":{"keyboard":true,"stack":"tailwind-v4"},"gold":null,"allowed":[]}
+{"id":"pub-19","family":"ambiguity","lang":"pt","intent":"Quero deixar tudo mais moderno","must":{},"gold":null,"allowed":null}
+{"id":"pub-20","family":"ambiguity","lang":"pt","intent":"Como colocar as cartas de um baralho em camadas coloridas?","must":{},"gold":null,"allowed":null}
+{"id":"pub-21","family":"ambiguity","lang":"pt","intent":"Não use prévia de imagem no menu ao passar o mouse","must":{},"gold":null,"allowed":null}
+{"id":"pub-22","family":"ambiguity","lang":"en","intent":"Will the navbar be fine?","must":{},"gold":null,"allowed":null}
+{"id":"pub-23","family":"ambiguity","lang":"en","intent":"Can I calculate folding force from a physical paper tab?","must":{},"gold":null,"allowed":null}
+{"id":"pub-24","family":"ambiguity","lang":"en","intent":"Don't use a menu that pushes the home page down","must":{},"gold":null,"allowed":null}
