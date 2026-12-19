@@ -43,6 +43,9 @@ color alone. No new color without a human decision (see Governance).
 - Line-height by role: body 1.5 · subtitle 1.25 · small title 1.0 ·
   display 0.9 [adjust and record]
 - Type scale: [sizes]
+- Figures: [where tabular numerals keep live or comparable values aligned].
+  Wrapping: [optional balance for short titles or pretty for body copy;
+  validate with actual widths and translations].
 
 ### Shape and space
 
@@ -54,10 +57,15 @@ color alone. No new color without a human decision (see Governance).
 
 ## 3. Navigation
 
-- App: bottom menu/tab bar, [3–5 destinations: list them]. Primary action
-  fixed above it. Search [at the bottom / in header — decide and record].
+- App: bottom menu/tab bar, [list up to five destinations. Two distinct
+  tasks can use just two]. Primary action fixed above it.
+  Search [at the bottom / in header — decide and record].
 - Site/landing: [pattern chosen from the catalog, e.g. expanding pill].
-- Choices open in a bottom sheet with a grab handle; long forms get a screen.
+- Density profile: [editorial / consumer / workspace / other]. Top chrome
+  budget by range: [ceiling for persistent controls, or N/A]. Separate
+  destinations: [distinct tasks that cannot share a view and filter].
+- Use a bottom sheet with a grab handle for choices, an anchored popup
+  for inline @mentions and a separate screen for long forms.
 - Navigation never disappears inside a task flow (checkout, form, payment).
 - How navigation transforms per range is declared in Responsive behavior
   below — not improvised per screen.
@@ -84,6 +92,8 @@ Breakpoints: mobile < [640] px · tablet [640–1023] px · desktop ≥ [1024] p
 - Minimum test before delivery: 390×844 and a short window (keyboard
   open), plus one desktop width. Resizing a desktop browser alone doesn't
   count.
+- For dense or spatial workspaces: [tablet rail behavior, usable area
+  after panel/sheet insets, overview/detail behavior, focused item visible].
 
 ## 5. Motion
 
@@ -137,7 +147,16 @@ Prohibitions with alternatives. Add yours as corrections repeat.
       section 4 (nothing essential hidden, clipped, or hover-only).
 - [ ] Contrast pairs pass WCAG AA on their real backgrounds.
 - [ ] Motion inside budget, reduced-motion respected.
-- [ ] State written in words, not only color.
+- [ ] State written in words, not only color. Where relevant, check empty
+      and filtered no-results. Distinguish blocked/error from waiting
+      with words and a non-color cue.
+- [ ] Disable dependent actions for obvious missing prerequisites only
+      (empty composer, no selection). Explain genuine blocks.
+- [ ] Multi-field submit normally stays enabled. Invalid input stops
+      submission with inline errors linked to fields and focus on the
+      first invalid field. Server errors are visible and preserve input.
+- [ ] For workspaces, verify the chrome budget and structural hierarchy
+      at short heights and with overlays/canvas zoom where applicable.
 - [ ] Copy checked: no invented numbers, prices, or claims.
 - [ ] Every check above carries evidence — a screenshot or a measurement —
       or is marked `untested` if it was not executed, browser or not.
