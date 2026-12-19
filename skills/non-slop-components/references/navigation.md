@@ -15,8 +15,8 @@ Kopp (@kopp)’s collection "10 navigation ideas that are not AI-slop".
 Navigation is the component that changes most between ranges; decide the
 transform, don't let it happen to you:
 
-- **Bottom bar (mobile) → top nav or sidebar (desktop).** The same 3–5
-  destinations, re-homed. On desktop the thumb argument disappears and a
+- **Bottom bar (mobile) → top nav or sidebar (desktop).** Keep the same
+  destinations. On desktop the thumb argument disappears and a
   sidebar or header reads better; keeping a bottom bar on a 1440 px screen
   is a phone costume.
 - **Drawers:** full-screen (or near it) on mobile, partial panel on desktop
@@ -39,7 +39,7 @@ transform, don't let it happen to you:
 ## App navigation — the thumb decides
 
 - **Bottom menu / tab bar** — main navigation at the bottom, never the top;
-  3–5 destinations, 64 px plus safe area, targets ≥44×44 px, a pill sliding
+  up to five destinations, 64 px plus safe area, targets ≥44×44 px, a pill sliding
   behind the active item (spring, ~320 ms).
   Use: any app with a small set of top-level destinations.
   Avoid: more than five destinations (group or use search), or desktop-first

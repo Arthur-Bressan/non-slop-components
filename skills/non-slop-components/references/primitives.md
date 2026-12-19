@@ -59,21 +59,32 @@ that decision is yours, per component, before coding:
   before it becomes illegible. At wider overview show stable, labeled
   groups if they exist. Pick thresholds from legibility and density tests
   (scale factors like 0.65 and 0.4 are examples, not defaults).
-- If the grid repeats, render it from the viewport and camera transform
-  rather than scaling a large DOM plane. Fit the selection to the area
-  left after panel, sheet, rail and safe-area insets. Keep selection across
-  zoom levels. Test fit and navigation without a pointer as well; supply
-  accessible list or equivalent controls if the canvas cannot expose them.
+- **Grid:** draw a repeating grid from the viewport and camera transform
+  instead of scaling a large DOM plane.
+- **Insets:** subtract panels, sheets, rails and safe areas from the viewport.
+- **Fit and center:** center a single item in the remaining space or fit
+  a selected region within it. Preserve selection across zoom levels.
+- **Keyboard:** test navigation, fit and center without a pointer. Provide
+  an accessible list or equivalent controls if the canvas cannot.
 
 ## Composer mentions and contextual commands
 
+Inline @mentions are an exception to both mobile defaults above (dropdown
+to sheet and full-screen combobox). Anchor a non-modal popup above the
+composer. Limit its height to available space and scroll suggestions
+inside it. Keep the draft readable with the keyboard open and give each
+option a touch target of at least 44×44 px.
+
 Reuse the project's editor and suggestion primitive. Provide a named
-listbox and a touch-sized, labeled trigger such as an @ button. Keep editing
-focus in the composer and expose the active suggestion to assistive
-technology. While a suggestion is active, use Arrow keys to navigate,
-Enter to select, and Escape to dismiss without clearing the draft. Keep
-Tab in the normal focus order; a non-modal popup never traps focus.
-Preserve ordinary editing, newline, send, and IME composition behavior.
+listbox and a touch-sized, labeled trigger such as an @ button. Keep
+editing focus in the composer. Expose the active option through
+`aria-activedescendant` only when the role and popup relationship support
+it. Otherwise use the editor's accessible equivalent.
+
+During IME composition, leave keystrokes to the editor. With suggestions
+open, use Up/Down to navigate and Enter to accept an active option.
+Escape dismisses without clearing the draft. Tab follows normal focus
+order. Preserve ordinary editing, newline and send behavior otherwise.
 
 Render mentions with a recognizable cue beyond color. Test keyboard and
 touch selection, no results, dismissal and reopening, and a short viewport

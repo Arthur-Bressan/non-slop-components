@@ -121,7 +121,7 @@ requires explicit user approval for that specific action.
   "Coconut UI"; same library.)
   Use: chat/support interfaces and animated controls. Reuse an existing
   composer first. For mention suggestions, see the composer pattern in
-  [Primitives](primitives.md).
+  [Primitives](primitives.md#composer-mentions-and-contextual-commands).
   Avoid: adopting it only for cards and buttons other entries do better.
 - **[Skiper UI](https://skiper-ui.com)** — uncommon interactive components
   for shadcn/Motion; paid Pro tier.

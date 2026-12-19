@@ -1,8 +1,8 @@
 # Effects and motion
 
 The budget first, the library second: micro-animation only to confirm touch,
-show a state change, or guide the eye; **120–320 ms**; ease-out by default,
-spring only where named (sliding indicator, sheet, confirmation bounce);
+show a state change, or guide the eye; **120–320 ms**; spring only where
+named (sliding indicator, sheet, confirmation bounce);
 respect `prefers-reduced-motion`; never block the next tap. The more a screen
 is used, the less it moves — polish lives at first use and at the peak-end
 moment.
@@ -17,10 +17,9 @@ moment.
   actual attachment edge, including when collision handling flips it.
   A sheet enters from its own viewport edge. Neither change alters focus
   or dismissal behavior.
-- Prefer the project ease-out. When no token exists,
+- **Easing:** use the project's ease-out by default. Without a token,
   `cubic-bezier(0.23, 1, 0.32, 1)` is one option to evaluate. Press styling
-  starts immediately; a 120 ms transition is a starting point if it fits
-  the project budget.
+  starts immediately.
 
 ## Touch has no hover
 

@@ -93,7 +93,8 @@ ships, apply the project's tokens: colors (signal color only for action or
 the one thing that must be seen), radii (nested radius `r = max(0, R − P)`, only where
 corners actually nest), typography roles and line-height (body 1.5, subtitle
 1.25, small title 1.0, display 0.9 as a starting scale), spacing, and shadow
-tinted toward the surface color, never flat gray on color. Use tabular numerals where changing or comparable figures must stay aligned.
+tinted toward the surface color, never flat gray on color. Use tabular numerals
+where changing or comparable figures must stay aligned.
 Try balanced short titles or prettier paragraph wrapping only after
 checking the actual copy and widths. Remove the demo's
 copy, logos, and placeholder data. If the component cannot survive
@@ -133,8 +134,14 @@ least 44×44 px (or the project's `DESIGN.md` floor if higher); nothing essentia
 width; the desktop range checked too, not assumed; text contrast passes
 WCAG AA on the actual background (check the pair, don't assume); state is
 written in words, not only in color. Where relevant, verify empty and
-filtered no-results, disable dependent actions without valid input, and
-make blocked/error distinct from waiting with words and a non-color cue.
+filtered no-results. Distinguish blocked and error states from waiting
+with words and a non-color cue.
+
+Disable a dependent action only when a missing prerequisite is obvious
+(empty composer, no selection). In multi-field forms, normally keep
+submit enabled. On invalid input, prevent submission, associate inline
+errors with their fields and focus the first invalid field. Explain
+genuine blocks and surface server errors without losing input.
 
 Every check here needs evidence in the report — a screenshot or a
 measurement (a width, a contrast ratio, a computed size). Any check that

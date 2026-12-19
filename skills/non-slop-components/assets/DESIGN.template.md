@@ -57,13 +57,15 @@ color alone. No new color without a human decision (see Governance).
 
 ## 3. Navigation
 
-- App: bottom menu/tab bar, [3–5 destinations: list them]. Primary action
-  fixed above it. Search [at the bottom / in header — decide and record].
+- App: bottom menu/tab bar, [list up to five destinations. Two distinct
+  tasks can use just two]. Primary action fixed above it.
+  Search [at the bottom / in header — decide and record].
 - Site/landing: [pattern chosen from the catalog, e.g. expanding pill].
 - Density profile: [editorial / consumer / workspace / other]. Top chrome
   budget by range: [ceiling for persistent controls, or N/A]. Separate
   destinations: [distinct tasks that cannot share a view and filter].
-- Choices open in a bottom sheet with a grab handle; long forms get a screen.
+- Use a bottom sheet with a grab handle for choices, an anchored popup
+  for inline @mentions and a separate screen for long forms.
 - Navigation never disappears inside a task flow (checkout, form, payment).
 - How navigation transforms per range is declared in Responsive behavior
   below — not improvised per screen.
@@ -146,8 +148,13 @@ Prohibitions with alternatives. Add yours as corrections repeat.
 - [ ] Contrast pairs pass WCAG AA on their real backgrounds.
 - [ ] Motion inside budget, reduced-motion respected.
 - [ ] State written in words, not only color. Where relevant, check empty
-      and filtered no-results, disabled actions without valid input, and
-      blocked/error distinct from waiting by words and a non-color cue.
+      and filtered no-results. Distinguish blocked/error from waiting
+      with words and a non-color cue.
+- [ ] Disable dependent actions for obvious missing prerequisites only
+      (empty composer, no selection). Explain genuine blocks.
+- [ ] Multi-field submit normally stays enabled. Invalid input stops
+      submission with inline errors linked to fields and focus on the
+      first invalid field. Server errors are visible and preserve input.
 - [ ] For workspaces, verify the chrome budget and structural hierarchy
       at short heights and with overlays/canvas zoom where applicable.
 - [ ] Copy checked: no invented numbers, prices, or claims.
