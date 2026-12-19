@@ -120,6 +120,34 @@ class TestSearch(unittest.TestCase):
             query = dict(intent="Push-down drawer", must={"direction": direction})
             self.assertEqual(s.search(query, self.cards)["abstain"], "no_eligible")
 
+    def test_upward_page_motion(self):
+        for text in ("deslocar página para cima", "empurrar o site pra cima",
+                     "subir a página com o menu", "push the page up",
+                     "move the site upwards", "upward page push", "push the hero up",
+                     "push-down drawer moving the page upwards",
+                     "deslocar hero e página para cima"):
+            with self.subTest(text=text):
+                answer = s.search(dict(intent=text, must={}), self.cards)
+                self.assertEqual(answer["abstain"], "unsupported_direction")
+                self.assertFalse(answer["results"])
+        for text, key in (("deslocar página para baixo", "down"),
+                          ("push the page down", "down"),
+                          ("move the page diagonally", "diagonal"),
+                          ("sign up verification code", "coss")):
+            with self.subTest(text=text):
+                answer = s.search(dict(intent=text, must={}), self.cards)
+                self.assertEqual(answer["results"][0]["id"], key)
+
+    def test_submenu_pointer(self):
+        for text in ("diagonal pointer", "diagonal pointer in submenu",
+                     "submenu com ponteiro diagonal", "move pointer diagonally into submenu"):
+            with self.subTest(text=text):
+                answer = s.search(dict(intent=text, must={"stack": "react"}), self.cards)
+                self.assertEqual([c["id"] for c in answer["results"]], ["arc"])
+                for must in ({"exclude_ids": ["arc"]}, {"surface": "site"},
+                             {"direction": "diagonal"}, {"stack": "vue"}):
+                    self.assertFalse(s.search(dict(intent=text, must=must), self.cards)["results"])
+
     def test_ambiguous(self):
         for text in ("não quero filtro no celular", "evitar carrinho", "no drawer",
                      "don’t use Base UI", "without Motion Primitives", "no new libraries",
@@ -140,7 +168,7 @@ class TestSearch(unittest.TestCase):
 
     def test_adversarial_pairs(self):
         pairs = [
-            ("diagonal pointer", "diagonal", "diagonal de um quadrado"),
+            ("diagonal pointer", "arc", "diagonal de um quadrado"),
             ("Empurrar a página para baixo", "down", "rolar para baixo"),
             ("push the page down", "down", "scroll down the page"),
             ("barra de abas no celular", "tabs", "no tabs in this app"),
@@ -164,7 +192,8 @@ class TestSearch(unittest.TestCase):
                 self.assertFalse(s.search(dict(intent=no, must={}), self.cards)["results"])
 
     def test_cli_regressions(self):
-        for intent, key in (("diagonal pointer", "diagonal"), ("rolar para baixo", None),
+        for intent, key in (("diagonal pointer", "arc"), ("rolar para baixo", None),
+                            ("deslocar página para cima", None), ("push the page up", None),
                             ("barra de abas no celular", "tabs"), ("no bottom sheet", None)):
             raw = s.encode(dict(intent=intent, must={}))
             data = subprocess.run([sys.executable, "-B", s.HERE / "search.py"],

@@ -243,16 +243,33 @@ def search(q, cards):
         return envelope(abstain="unsupported_direction")
     if re.search(r"\b(page drop|queda da pagina)\b", normalized):
         return envelope(abstain="retired")
+    terms = set(normalized.split())
+    page = terms & {"page", "pagina", "site", "hero", "drawer", "gaveta"}
+    upward = terms & {"upward", "upwards", "cima", "subir", "sobe", "ascendente"}
+    motion = terms & {"move", "moves", "moving", "push", "pushes", "pushing", "slide",
+                      "slides", "sliding", "shift", "lift", "scroll", "scrolling"}
+    if page and (upward or ("up" in terms and motion)):
+        return envelope(abstain="unsupported_direction")
+
+    # Arc describes pointer travel into a submenu, not page displacement.
     directions = {direction for direction, pattern in (
         ("down", r"\b(down|downward|downwards|baixo)\b"),
         ("diagonal", r"\b(diagonal|diagonally|diagonalmente)\b"),
     ) if re.search(pattern, normalized)}
+    pointer = "diagonal" in directions and terms & {
+        "pointer", "cursor", "ponteiro", "submenu", "submenus"}
+    if pointer:
+        if directions != {"diagonal"}:
+            return envelope(abstain="unsupported_direction")
+        directions.clear()
     if directions and not re.search(
             r"\b(push|pushes|empurrar|empurra|deslocar|drawer|gaveta|menu|site|page|"
-            r"pagina|slide|deslize|pointer|hero)\b", normalized):
+            r"pagina|slide|deslize|hero)\b", normalized):
         return envelope(abstain="no_match")
     pool = {c["id"]: c for c in cards.values()
-            if eligible(c, q["must"]) and (not directions or directions == {c["direction"]})}
+            if eligible(c, q["must"])
+            and (not pointer or "diagonal pointer" in c["aliases"])
+            and (not directions or directions == {c["direction"]})}
     ranked = []
     for key, c in pool.items():
         score = lexical(intent, c)
