@@ -93,3 +93,7 @@ and p95 at most 1500 bytes. Timings use nearest-rank p95 over one fresh CLI
 process per case and one in-process search with preloaded guides including
 serialization. The harness checks byte equality and reports one-based misses.
 Local load affects latency. No semantic or token comparison was performed.
+
+The same benchmark also reports a separate [public bilingual diagnostic and
+sealed-holdout protocol](BENCHMARK.md). Its relevance scores are observational;
+known regression, eligibility, and byte ceilings remain enforced by CI.
