@@ -6,10 +6,10 @@
 {"id":"pub-06","family":"paraphrase","lang":"en","intent":"The screen gets tall; keep the final action beside the user's thumb throughout the form","must":{},"gold":"pin","allowed":null}
 {"id":"pub-07","family":"stack-direction","lang":"pt","intent":"Primitivos sem aparência própria para montar nosso design system","must":{"stack":"react","surface":"app"},"gold":"base","allowed":["base"]}
 {"id":"pub-08","family":"stack-direction","lang":"pt","intent":"Campos curtos para digitar PIN de autenticação recebido por mensagem","must":{"stack":"base-ui","surface":"app"},"gold":"coss","allowed":["coss"]}
-{"id":"pub-09","family":"stack-direction","lang":"pt","intent":"Uma gaveta de navegação precisa deslocar o conteúdo da página para cima","must":{"direction":"down"},"gold":null,"allowed":["down"]}
+{"id":"pub-09","family":"stack-direction","lang":"pt","intent":"Uma gaveta de navegação precisa deslocar o conteúdo da página para cima","must":{},"gold":null,"allowed":null}
 {"id":"pub-10","family":"stack-direction","lang":"en","intent":"Small animated transitions designed for utility-class styles","must":{"stack":"motion"},"gold":"motion","allowed":["motion"]}
 {"id":"pub-11","family":"stack-direction","lang":"en","intent":"I need React submenu pointer tolerance but my component must ship in Svelte","must":{"stack":"svelte"},"gold":null,"allowed":[]}
-{"id":"pub-12","family":"stack-direction","lang":"en","intent":"A site menu that slides the content toward a corner rather than straight down","must":{"surface":"site","direction":"diagonal"},"gold":"diagonal","allowed":["diagonal"]}
+{"id":"pub-12","family":"stack-direction","lang":"en","intent":"A site menu that slides the content toward a corner","must":{"surface":"site","direction":"diagonal"},"gold":"diagonal","allowed":["diagonal"]}
 {"id":"pub-13","family":"unverified","lang":"pt","intent":"Biblioteca de gráficos para um painel com dependências verificadas e nenhuma adicional","must":{"surface":"app","allowed_dependencies":[]},"gold":null,"allowed":[]}
 {"id":"pub-14","family":"unverified","lang":"pt","intent":"Painel inferior de filtros com foco documentado e operação por teclado verificada","must":{"focus":true,"keyboard":true},"gold":null,"allowed":[]}
 {"id":"pub-15","family":"unverified","lang":"pt","intent":"Indique uma biblioteca para o mapa com licença Apache-2.0 confirmada","must":{"license":"Apache-2.0"},"gold":null,"allowed":[]}

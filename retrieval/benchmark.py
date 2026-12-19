@@ -70,7 +70,7 @@ PUBLIC_FIELDS = {"id", "family", "lang", "intent", "must", "gold", "allowed"}
 
 
 def load_rows(filename):
-    return [json.loads(line) for line in
+    return [json.loads(line, object_pairs_hook=search.unique) for line in
             (search.HERE / filename).read_text(encoding="utf8").splitlines()]
 
 
@@ -79,7 +79,8 @@ def validate_public(rows, cards, known_rows):
     intents = {search.plain(r["intent"]) for r in known_rows}
     counts = Counter()
     for row in rows:
-        if (set(row) != PUBLIC_FIELDS or row["lang"] not in LANGUAGES
+        if (not isinstance(row, dict) or set(row) != PUBLIC_FIELDS
+                or not search.strings([row["id"]]) or row["lang"] not in LANGUAGES
                 or row["family"] not in FAMILIES or row["id"] in ids):
             raise ValueError("invalid public fixture")
         search.validate({k: row[k] for k in ("intent", "must")})
@@ -90,12 +91,13 @@ def validate_public(rows, cards, known_rows):
         intents.add(intent)
         counts[row["family"], row["lang"]] += 1
         gold, allowed = row["gold"], row["allowed"]
-        if ((gold is not None and gold not in cards)
-                or (row["must"] and allowed is None)
+        # Verify the supplied labels before running the ranker. Never repair
+        # a stale list from engine output or count relevance as eligibility.
+        expected = {key for key, card in cards.items() if search.eligible(card, row["must"])}
+        if ((gold is not None and (not isinstance(gold, str) or gold not in expected))
+                or (allowed is None and row["must"])
                 or (allowed is not None and (
-                    not isinstance(allowed, list) or len(allowed) != len(set(allowed))
-                    or not set(allowed) <= set(cards)
-                    or (gold is not None and gold not in allowed)))):
+                    not search.strings(allowed) or set(allowed) != expected))):
             raise ValueError((row["id"], "invalid public labels"))
     if counts != {(f, lang): 3 for f in FAMILIES for lang in LANGUAGES}:
         raise ValueError("public fixture must have three cases per family and language")

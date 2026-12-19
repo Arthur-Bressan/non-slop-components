@@ -14,17 +14,29 @@ search code nor its 31-card corpus changes in this benchmark PR.
   regression 1/1 and 6/6, probe 4/4 and 8/8, and Neon regressions 3/3 and 9/9.
 
 [Public diagnostic cases](public-diagnostic-v3.jsonl) are human-readable,
-curated against the v3 card titles/semantics and their evidence limits. The
-query and labels were fixed before the first diagnostic run, with 12 EN and 12
-PT prompts, three per language in each family. No normalized intent is copied
-from the known rows, but component concepts and the corpus were not held out; this is
-not independent proof of generalization. `gold` is one defensible expected card,
-or null for expected abstention; this fixture does not judge unlabelled
-alternative recommendations. `allowed` enumerates IDs permitted by explicit
-constraints; null means no hard filter is asserted. A constraint-compliant
-but irrelevant card can still be a miss or a false positive. “Unverified” tests
-what evidence the CLI can back from the frozen corpus, not the actual quality or
-safety of any source.
+curated against the v3 card titles and evidence limits. After the initial run
+at ce92b36, review identified two inconsistent prompts. The corrected public
+set keeps all 24 IDs, 12 EN and 12 PT, with three per language in each family.
+The denominators remain 10 positives and 14 expected abstentions. Explicit
+constraints now cover 11 of 24 cases, previously 12. Only pub-09 and pub-12
+changed. Historical cases and gates remain frozen.
+
+- pub-09 retains the upward page request. Upward motion has no structured
+  direction value in v3, so the old downward constraint and allowlist were
+  removed. Returning any card counts as a false positive here.
+- pub-12 retains its positive diagonal target and explicit filters. Removing
+  the negative comparison leaves a cornerward motion paraphrase. It still
+  misses with the frozen engine.
+
+No normalized intent is copied from the historical rows. The public cases
+were reviewed after exposure and share concepts with those rows. They
+cannot establish generalization. Each positive has one expected card in
+`gold`. Null means expected abstention. Other relevant answers are unjudged.
+The validator rejects duplicate JSON keys and blank IDs. It checks each
+`allowed` list against the full set eligible under `must` before scoring.
+Null is valid only without constraints. The check uses the engine's own
+eligibility predicate, so shared mistakes in that predicate may escape it.
+Unverified requirements measure evidence in this corpus only.
 
 | Slice | Top 3 | Correct abstentions |
 | --- | ---: | ---: |
@@ -39,7 +51,7 @@ safety of any source.
 Observed no outputs outside the labelled hard eligibility sets. Public CLI
 response size was 746 UTF-8 bytes at p95 and 1066 bytes max, including final LF.
 These are bytes, not model tokens. Reproducible size/ranking snapshot from Python
-3.12.16 and unchanged baseline engine; local timings are illustrative and
+3.12.10 on Windows with the unchanged engine. Local timings are illustrative and
 vary with host/load. A p95 over a small slice is nearest-rank and may equal max.
 
 The two public false positives are `pub-20` (physical cards → layered drawer)
@@ -47,8 +59,7 @@ and `pub-23` (paper tab → named tab variants). Relevance is reported, not a
 pass/fail gate on this exposed diagnostic. The existing CI command still gates
 known quality thresholds, CLI/in-process byte equality, output shape and unique
 max-three results. Both sets additionally gate zero hard eligibility violations,
-p95 ≤ 1500 bytes and absolute ≤ 2400 bytes. No ranking or labels were changed
-to raise the observed scores.
+p95 ≤ 1500 bytes and absolute ≤ 2400 bytes. The corrected diagnostic shows no change in aggregate scores.
 
 ## Reproduce
 
