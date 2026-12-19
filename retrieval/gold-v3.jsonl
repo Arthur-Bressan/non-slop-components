@@ -1,0 +1,79 @@
+{"split":"dev","kind":"dev","intent":"Base UI","must":{},"gold":"base","allowed":null}
+{"split":"dev","kind":"dev","intent":"Layered drawer","must":{},"gold":"layers","allowed":null}
+{"split":"dev","kind":"dev","intent":"sacola com total","must":{},"gold":"bag","allowed":null}
+{"split":"dev","kind":"dev","intent":"thumb search","must":{},"gold":"search","allowed":null}
+{"split":"dev","kind":"dev","intent":"mapa de lojas","must":{},"gold":"map","allowed":null}
+{"split":"dev","kind":"dev","intent":"hero gallery","must":{},"gold":"hero","allowed":null}
+{"split":"dev","kind":"dev","intent":"verification code","must":{"stack":"base-ui"},"gold":"coss","allowed":["coss"]}
+{"split":"dev","kind":"dev","intent":"lista longa","must":{"surface":"app"},"gold":"shrink","allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"dev","kind":"dev","intent":"Motion Primitives","must":{},"gold":"motion","allowed":null}
+{"split":"dev","kind":"dev","intent":"mapcn","must":{"keyboard":true},"gold":null,"allowed":[]}
+{"split":"dev","kind":"dev","intent":"telescope","must":{},"gold":null,"allowed":null}
+{"split":"dev","kind":"dev","intent":"Arc","must":{"stack":"vue"},"gold":null,"allowed":[]}
+{"split":"replay","kind":"exact","intent":"Bottom menu / tab bar","must":{},"gold":"tabs","allowed":null}
+{"split":"replay","kind":"exact","intent":"Motion Primitives","must":{},"gold":"motion","allowed":null}
+{"split":"replay","kind":"exact","intent":"Dice UI","must":{},"gold":"dice","allowed":null}
+{"split":"replay","kind":"exact","intent":"Push-down drawer","must":{},"gold":"down","allowed":null}
+{"split":"replay","kind":"exact","intent":"Velox Themes","must":{},"gold":"velox","allowed":null}
+{"split":"replay","kind":"exact","intent":"shadcn/ui","must":{},"gold":"shadcn","allowed":null}
+{"split":"replay","kind":"pt","intent":"Quero mostrar a área de entrega e localizar lojas","must":{},"gold":"map","allowed":null}
+{"split":"replay","kind":"pt","intent":"Capturar contatos pelo celular em etapas curtas","must":{},"gold":"question","allowed":null}
+{"split":"replay","kind":"pt","intent":"Mostrar o total do carrinho só quando houver itens","must":{},"gold":"bag","allowed":null}
+{"split":"replay","kind":"pt","intent":"Escolher filtros sem sair da tela atual","must":{},"gold":"sheet","allowed":null}
+{"split":"replay","kind":"pt","intent":"Título atrás de um produto gigante recortado","must":{},"gold":"planes","allowed":null}
+{"split":"replay","kind":"pt","intent":"Pesquisar catálogo com uma mão só","must":{},"gold":"search","allowed":null}
+{"split":"replay","kind":"pt","intent":"Vender assinatura com respostas às objeções","must":{},"gold":"paywall","allowed":null}
+{"split":"replay","kind":"en","intent":"Recover space in a long list while keeping icons visible","must":{},"gold":"shrink","allowed":null}
+{"split":"replay","kind":"en","intent":"Switch tabs with a swipe and hold for shortcuts","must":{},"gold":"variants","allowed":null}
+{"split":"replay","kind":"en","intent":"Show changing images as visitors hover links","must":{},"gold":"morph","allowed":null}
+{"split":"replay","kind":"en","intent":"Browse screenshots before picking a hero structure","must":{},"gold":"hero","allowed":null}
+{"split":"replay","kind":"en","intent":"Calm marketing blocks for a client portfolio","must":{},"gold":"tailark","allowed":null}
+{"split":"replay","kind":"en","intent":"Keep confirm within reach even after scrolling","must":{},"gold":"pin","allowed":null}
+{"split":"replay","kind":"en","intent":"Playful brand wants springy navigation","must":{},"gold":"bounce","allowed":null}
+{"split":"replay","kind":"near","intent":"Linhas de contorno como textura","must":{},"gold":"contours","allowed":null}
+{"split":"replay","kind":"near","intent":"Move the whole page diagonally","must":{},"gold":"diagonal","allowed":null}
+{"split":"replay","kind":"near","intent":"Compact header expands into a menu","must":{},"gold":"pill","allowed":null}
+{"split":"replay","kind":"near","intent":"Gaveta com tipografia de moda editorial","must":{},"gold":"serif","allowed":null}
+{"split":"replay","kind":"hard","intent":"Unstyled primitives for a design system","must":{"stack":"react"},"gold":"base","allowed":["base","arc","shadcn"]}
+{"split":"replay","kind":"hard","intent":"submenu timing","must":{"stack":"react"},"gold":"arc","allowed":["base","arc","shadcn"]}
+{"split":"replay","kind":"hard","intent":"Colar código de verificação","must":{"surface":"app"},"gold":"coss","allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"replay","kind":"hard","intent":"colored layers in navigation","must":{"surface":"site"},"gold":"layers","allowed":["morph","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours"]}
+{"split":"replay","kind":"negative","intent":"mapcn","must":{"license":"MIT"},"gold":null,"allowed":[]}
+{"split":"replay","kind":"negative","intent":"Base UI","must":{"keyboard":true},"gold":null,"allowed":[]}
+{"split":"replay","kind":"negative","intent":"Arc","must":{"allowed_dependencies":[]},"gold":null,"allowed":[]}
+{"split":"replay","kind":"negative","intent":"Draggable bottom sheet","must":{"focus":true},"gold":null,"allowed":[]}
+{"split":"replay","kind":"negative","intent":"Serif drawer","must":{"surface":"app"},"gold":null,"allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"replay","kind":"negative","intent":"Motion Primitives","must":{"reduced_motion":true},"gold":null,"allowed":[]}
+{"split":"replay","kind":"negative","intent":"previsão meteorológica por satélite","must":{},"gold":null,"allowed":null}
+{"split":"replay","kind":"negative","intent":"audio waveform editor","must":{},"gold":null,"allowed":null}
+{"split":"regression","kind":"negation","intent":"Não quero menu com imagens no hover","must":{},"gold":null,"allowed":null}
+{"split":"regression","kind":"collision","intent":"crop editor","must":{},"gold":null,"allowed":null}
+{"split":"regression","kind":"collision","intent":"crop editor with grab handle","must":{},"gold":null,"allowed":null}
+{"split":"regression","kind":"exclude","intent":"menu com imagens no hover","must":{"exclude_ids":["morph"]},"gold":null,"allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours","arc","motion","shadcn","animate","press"]}
+{"split":"regression","kind":"include","intent":"menu com imagens no hover","must":{},"gold":"morph","allowed":null}
+{"split":"regression","kind":"retired","intent":"Side push","must":{"surface":"app"},"gold":null,"allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"regression","kind":"retired","intent":"Empurrar o site para o lado","must":{},"gold":null,"allowed":null}
+{"split":"probe","kind":"surface","intent":"Bklit UI","must":{"surface":"app"},"gold":"chart","allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"probe","kind":"surface","intent":"Topographic lines","must":{"surface":"app"},"gold":null,"allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart"]}
+{"split":"probe","kind":"surface","intent":"Bklit UI","must":{"surface":"site"},"gold":null,"allowed":["morph","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours"]}
+{"split":"probe","kind":"surface","intent":"Topographic lines","must":{"surface":"site"},"gold":"contours","allowed":["morph","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours"]}
+{"split":"probe","kind":"stack","intent":"Arc","must":{"stack":"react"},"gold":"arc","allowed":["base","arc","shadcn"]}
+{"split":"probe","kind":"stack","intent":"Arc","must":{"stack":"tailwind"},"gold":null,"allowed":["shadcn","motion"]}
+{"split":"probe","kind":"exclude","intent":"Arc","must":{"exclude_ids":["arc"]},"gold":null,"allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","base","dice","map","coss","chart","morph","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours","motion","shadcn","animate","press"]}
+{"split":"probe","kind":"exclude","intent":"Arc","must":{"exclude_ids":["base"]},"gold":"arc","allowed":["tabs","shrink","search","bag","pin","sheet","pill","variants","dice","map","coss","chart","morph","bounce","layers","serif","diagonal","down","tailark","velox","hero","planes","question","paywall","contours","arc","motion","shadcn","animate","press"]}
+{"split":"probe","kind":"collision","intent":"spreadsheet with sticky columns","must":{},"gold":null,"allowed":null}
+{"split":"probe","kind":"collision","intent":"tabs for guitar practice","must":{},"gold":null,"allowed":null}
+{"split":"probe","kind":"collision","intent":"image crop tool with draggable handles","must":{},"gold":null,"allowed":null}
+{"split":"probe","kind":"collision","intent":"motion sensor for doors","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"abas para alternar entre telas do app","must":{},"gold":"tabs","allowed":null}
+{"split":"neon","kind":"regression","intent":"abas para praticar acordes no violão","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"confirmação visual de clique em botão","must":{},"gold":"press","allowed":null}
+{"split":"neon","kind":"regression","intent":"sensor de movimento de corredor","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"filtro no celular sem sair da lista","must":{},"gold":"sheet","allowed":null}
+{"split":"neon","kind":"regression","intent":"filtro no celular sem sair da lista","must":{"allowed_dependencies":[]},"gold":null,"allowed":[]}
+{"split":"neon","kind":"regression","intent":"o que coloco nessa aba?","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"tabs for guitar practice","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"sem dependência nova para filtro no celular","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"bottom sheet without new dependencies","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"não usar menu com imagens no hover","must":{},"gold":null,"allowed":null}
+{"split":"neon","kind":"regression","intent":"don't show a morphing menu","must":{},"gold":null,"allowed":null}

@@ -72,6 +72,8 @@ O catálogo sozinho não salva uma tela. A skill cobra seis hábitos:
 
 Informe as larguras testadas e inclua capturas de tela ou medições. Marque as verificações não realizadas como `untested`.
 
+Para consultar os guias localmente em português ou inglês a partir do repositório, veja a [busca lexical opcional](retrieval/README.md).
+
 ## Contribuir
 
 Um componente por pull request, com o link oficial, quando usar, quando evitar e qualquer cuidado de licença ou fundação. Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md). Curadoria é o produto: entrada que é só "mais uma galeria de cards animados" será recusada com agradecimento.
