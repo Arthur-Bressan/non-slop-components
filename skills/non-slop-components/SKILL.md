@@ -12,6 +12,27 @@ the slop: purple gradient, glass card, pulsing green dot, eyebrow label
 repeating the headline, hairline borders on everything, generic glow, emoji
 as icon, spinner floating alone.
 
+## Optional advisor mode
+
+Use this mode only when the user explicitly asks for advice or asks to see
+options before implementation. Otherwise follow the workflow below as usual.
+
+Start with the project's design rules, tokens, and existing components.
+Keep the current pattern as the baseline. If a variant offers a concrete
+benefit, propose up to two options in chat. Use the existing stack first;
+open only the relevant reference if you need one to make the decision.
+The local lexical search is optional, never an automatic step.
+
+For each option, say where it goes, how it works, what it improves, and
+the trade-off. Cover desktop, mobile, and keyboard behavior where relevant.
+For motion, name its trigger, purpose, and reduced-motion behavior. If
+nothing improves the baseline, say so without proposing a change.
+
+Do not change files, install anything, or add motion while proposing.
+Wait for the user to approve a specific option before implementing it.
+Apply only what they approved. Approval of a component is not approval
+of its optional animation. The hard limits below still apply.
+
 ## Workflow
 
 ### 1. Read the project's DESIGN.md first
