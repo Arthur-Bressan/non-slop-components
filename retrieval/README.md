@@ -84,6 +84,18 @@ python -B retrieval/test_search.py
 python -B retrieval/benchmark.py
 ```
 
+Each series reports actual UTF-8 stdout including LF for all queries
+(`cli_bytes`) and for cases with a gold card (`positive_cli_bytes`).
+For those positives, `manual_est_bytes` counts one full gold guide per
+query. `fallback_est_bytes` counts that guide only when the gold card is
+absent from the top three, including abstentions. `combined_est_bytes`
+adds positive CLI bytes to fallback bytes. Guide text uses UTF-8 with LF
+line endings and repeated reads count again.
+
+This offline scenario assumes perfect routing and miss detection. It
+excludes shared instructions, input, caching and verification after hits.
+It does not measure agent behavior or tokens. Estimates do not gate CI.
+
 [Known v3 cases](gold-v3.jsonl) include dev, replay, regression, probe and
 Neon regressions. Keep each series separate. These cases overlap and are
 unsuitable as a blind evaluation. Replay requires at least 25/28 positives in

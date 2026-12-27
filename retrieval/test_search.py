@@ -1,3 +1,4 @@
+import io
 import json
 import subprocess
 import sys
@@ -7,12 +8,37 @@ from unittest.mock import patch
 from pathlib import Path
 
 import search as s
+import benchmark
 
 
 class TestSearch(unittest.TestCase):
     def setUp(self):
         self.cards = s.catalog()
         self.q = {"intent": "ação fixa", "must": {"surface": "app"}}
+
+    def test_real_cli_hit_needs_no_fallback(self):
+        rows = (s.HERE / "gold-v3.jsonl").read_text(encoding="utf8").splitlines()
+        row = next(r for r in map(json.loads, rows) if r["split"] == "dev" and r["gold"])
+        query = {key: row[key] for key in ("intent", "must")}
+        size = len(subprocess.check_output([sys.executable, "-B", s.HERE / "search.py"],
+                                           input=s.encode(query)))
+        with patch("sys.stdout", new_callable=io.StringIO) as output:
+            self.assertTrue(benchmark.measure("dev", [row], self.cards))
+        fields = output.getvalue().split()
+        self.assertIn(f"cli_bytes={size}", fields)
+        self.assertIn("fallback_est_bytes=0", fields)
+        self.assertIn(f"combined_est_bytes={size}", fields)
+
+    def test_positive_costs_repeat_guides_and_skip_negatives(self):
+        cases = [{"gold": key} for key in (None, "a", "b", "a")]
+        cards = {"a": {"source": "one.md#L1"}, "b": {"source": "two.md#L3"}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(s, "HERE", Path(tmp) / "retrieval"):
+            (Path(tmp) / "one.md").write_bytes("á\r\n".encode())
+            (Path(tmp) / "two.md").write_bytes(b"second")
+            self.assertEqual(benchmark.context_bytes(cases, [10, 20, 30, 40], [3, 4], cards), {
+                "cli_bytes": 100, "positive_cli_bytes": 90, "manual_est_bytes": 12,
+                "fallback_est_bytes": 9, "combined_est_bytes": 99,
+            })
 
     def test_sources(self):
         self.assertEqual(len(self.cards), 31)
