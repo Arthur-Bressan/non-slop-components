@@ -9,26 +9,58 @@ from pathlib import Path
 import search as s
 
 
+NON_UI = (
+    "My wicker basket has fruit", "Basket has apples", "Where is my picnic basket?",
+    "from zero", "when it appears", "Is a tab broken on this soda can?",
+    "This menu is printed on paper", "What is a tab?", "Remove a tab from a can",
+    "A menu and its prices", "When has it rained?", "Which of these is broken?",
+    "Does this have a label?", "Where are the paper tabs?", "What can it do?",
+    "Sincronizar legendas de vídeo com ícones", "Icones bizantinos e legendas de museu",
+    "Sincronizar legenda de vídeo com ícone", "Ícone bizantino e legenda de museu",
+    "Qual é a legenda deste filme?", "Onde estão as cestas de frutas?",
+)
+
+
 class TestSearch(unittest.TestCase):
     def setUp(self):
         self.cards = s.catalog()
         self.q = {"intent": "ação fixa", "must": {"surface": "app"}}
 
-    def test_function_words_do_not_confirm_generic_terms(self):
-        for text in ("Remove a tab from a can", "A menu and its prices"):
+    def test_non_ui_abstentions(self):
+        for text in NON_UI:
             with self.subTest(text=text):
-                self.assertEqual(s.search(dict(intent=text, must={}), self.cards)["results"], [])
+                answer = s.search(dict(intent=text, must={}), self.cards)
+                self.assertEqual((answer["results"], answer["abstain"]), ([], "no_match"))
 
-    def test_basket_needs_cart_evidence(self):
-        self.assertFalse(s.search(dict(intent="When has it rained?", must={}), self.cards)["results"])
-        results = s.search(dict(intent="Basket items", must={}), self.cards)["results"]
-        self.assertIn("bag", [r["id"] for r in results])
-
-    def test_navigation_labels_in_portuguese(self):
-        for text in ("Ocultar legendas e manter ícones", "icones e legendas"):
+    def test_ambiguous_terms_are_not_translations(self):
+        for text in ("basket cart", "ícones icons", "legendas labels", "Basket items",
+                     "Ocultar legenda manter ícone", "Ocultar legendas manter ícones",
+                     "Manter icone e esconder legenda ao rolar",
+                     "Manter ícones e esconder legendas ao rolar"):
             with self.subTest(text=text):
-                results = s.search(dict(intent=text, must={}), self.cards)["results"]
-                self.assertEqual([r["id"] for r in results], ["shrink"])
+                answer = s.search(dict(intent=text, must={}), self.cards)
+                self.assertEqual((answer["results"], answer["abstain"]), ([], "no_match"))
+
+    def test_distinct_evidence_and_ranking(self):
+        for text, key in (("Cart items", "bag"), ("Cart cart items", "bag"),
+                          ("Where are the cart items?", "bag"),
+                          ("Encolher ao rolar e esconder legenda do ícone", "shrink"),
+                          ("Encolher ao rolar e esconder legendas dos ícones", "shrink")):
+            with self.subTest(text=text):
+                answer = s.search(dict(intent=text, must={}), self.cards)
+                self.assertEqual([r["id"] for r in answer["results"]], [key])
+                self.assertIsNone(answer["abstain"])
+        bag = self.cards["bag"]
+        for text in ("cart cart items", "Where are the cart items?", "cart items it has"):
+            self.assertEqual(s.lexical(text, bag), s.lexical("cart items", bag))
+        self.assertEqual(s.lexical("cart cart", bag), 0)
+        ranked = s.search(dict(intent="Swipe tabs with cart items", must={}), self.cards)
+        self.assertEqual([r["id"] for r in ranked["results"]], ["variants", "bag"])
+
+    def test_function_only_alias(self):
+        card = dict(self.cards["bag"], aliases=["it is"])
+        self.assertEqual(s.lexical("it is", card), .999)
+        self.assertEqual(s.lexical("where it is", card), 0)
 
     def test_sources(self):
         self.assertEqual(len(self.cards), 31)

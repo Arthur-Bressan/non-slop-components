@@ -17,11 +17,8 @@ def plain(s):
         ch for ch in folded if not unicodedata.combining(ch))))
 
 
-EQUIVALENTS = {"icones": "icons", "legendas": "labels", "basket": "cart"}
-
-
 def words(s):
-    return {EQUIVALENTS.get(word, word) for word in plain(s).split()} - STOP
+    return set(plain(s).split()) - STOP
 
 
 STACK = {"react", "base-ui", "tailwind", "tailwind-v4", "motion"}
@@ -62,7 +59,7 @@ def read_card(content, path, m):
     marker = rf"^- \*\*(?:{title}\*\*|\[{title}\]\()"
     hit, = re.finditer(marker, content, re.M)
     line = content.count("\n", 0, hit.start()) + 1
-    body = re.split(r"\n(?!  )", content[hit.start():], 1)[0]
+    body = re.split(r"\n(?!  )", content[hit.start():], maxsplit=1)[0]
     if any(not clean(line) for line in body.split("\n")):
         raise ValueError("control character in guidance")
     direction = m["direction"]
@@ -170,14 +167,26 @@ def eligible(card, must):
     return True
 
 
+# Ignore grammatical overlap in scoring only. Keep catalog validation and
+# exact phrase matching independent of the ranker's vocabulary.
+FUNCTION_WORDS = set("""
+am is are was were be been being have has had do does did can could may might
+must shall should will would i me my we us our you your he him his she her it
+its they them their this that these those who whom whose what which when where
+why how from by into than if then while before after only also but s t
+sou somos sao era ser esta estao foi tem ter pode podem eu meu minha voce
+ele ela eles elas seu sua seus suas isso este estes estas esse essa
+que qual quais quem quando onde como se mas ou pela pelos pelas aos
+""".split())
+
+
 # A single ambiguous overlap does not establish a UI task.
 GENERIC = set("""
 aba abas tab tabs movement movimento motion menu button botao app mobile celular
 lista list site page pagina action acao bar barra drawer bottom press click clique
 visual screen tela telas side push empurrar top primary fixed scroll
-baixo down diagonal diagonally diagonalmente rolar slides slide while into before
+baixo down diagonal diagonally diagonalmente rolar slides slide
 show whole long order confirm total images code codigo move new want need use
-from its where when it has
 """.split())
 
 
@@ -194,7 +203,9 @@ def lexical(intent, card):
     aliases = [plain(x) for x in card["aliases"]]
     if normalized in aliases:
         return .999
-    q = words(intent)
+    q = words(intent) - FUNCTION_WORDS
+    if not q:
+        return 0.0
     strong = words(card["name"] + " " + " ".join(aliases))
     weak = words(re.sub(r"https?://\S+", "", card["purpose"]) + " " + card["use"]) - strong
     hits = q & strong

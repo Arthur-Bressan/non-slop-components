@@ -7,6 +7,11 @@ process is described in [RELEASE.md](RELEASE.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- Optional lexical search ignores common English and Portuguese function
+  words when weighing partial matches, reducing unrelated suggestions.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
