@@ -77,23 +77,6 @@ CI fails on stale or duplicate selectors. Runtime skips missing entries with
 issues and never reads an old cached copy. Version the manifest and labels
 together when changing coverage. Keep retired references out of results.
 
-## Reproduce the checks
-
-```sh
-python -B retrieval/test_search.py
-python -B retrieval/benchmark.py
-```
-
-[Known v3 cases](gold-v3.jsonl) include dev, replay, regression, probe and
-Neon regressions. Keep each series separate. These cases overlap and are
-unsuitable as a blind evaluation. Replay requires at least 25/28 positives in
-the first three and 8/8 negative abstentions. All other series require all
-hits and abstentions. Each series requires zero observed eligibility violations
-and p95 at most 1500 bytes. Timings use nearest-rank p95 over one fresh CLI
-process per case and one in-process search with preloaded guides including
-serialization. The harness checks byte equality and reports one-based misses.
-Local load affects latency. No semantic or token comparison was performed.
-
 ## Lexical evidence check
 
 The optional search folds `ícones` and `legendas` into `icons` and `labels`,
@@ -120,7 +103,7 @@ the change. They cannot measure generalization or model token savings.
 
 To reproduce, fetch the diagnostic once with
 `git fetch origin refs/pull/26/head` and ensure the pinned commit below
-is available. Run the historical benchmark above and this Python snippet
+is available. Run the historical benchmark below and this Python snippet
 from each checkout root (baseline `d8e598487bdb348cbc0ada3d280318892fb68564`
 and candidate). The snippet prints IDs and sizes, then hits and positives,
 correct abstentions and negatives, violations, total bytes, p95 and max.
@@ -150,3 +133,20 @@ for line in raw.splitlines():
 print(sum(hits), len(hits), sum(abstentions), len(abstentions), len(violations),
       sum(sizes), sorted(sizes)[math.ceil(.95 * len(sizes)) - 1], max(sizes))
 ```
+
+## Reproduce the checks
+
+```sh
+python -B retrieval/test_search.py
+python -B retrieval/benchmark.py
+```
+
+[Known v3 cases](gold-v3.jsonl) include dev, replay, regression, probe and
+Neon regressions. Keep each series separate. These cases overlap and are
+unsuitable as a blind evaluation. Replay requires at least 25/28 positives in
+the first three and 8/8 negative abstentions. All other series require all
+hits and abstentions. Each series requires zero observed eligibility violations
+and p95 at most 1500 bytes. Timings use nearest-rank p95 over one fresh CLI
+process per case and one in-process search with preloaded guides including
+serialization. The harness checks byte equality and reports one-based misses.
+Local load affects latency. No semantic or token comparison was performed.
