@@ -17,8 +17,11 @@ def plain(s):
         ch for ch in folded if not unicodedata.combining(ch))))
 
 
+EQUIVALENTS = {"icones": "icons", "legendas": "labels", "basket": "cart"}
+
+
 def words(s):
-    return set(plain(s).split()) - STOP
+    return {EQUIVALENTS.get(word, word) for word in plain(s).split()} - STOP
 
 
 STACK = {"react", "base-ui", "tailwind", "tailwind-v4", "motion"}
@@ -174,6 +177,7 @@ lista list site page pagina action acao bar barra drawer bottom press click cliq
 visual screen tela telas side push empurrar top primary fixed scroll
 baixo down diagonal diagonally diagonalmente rolar slides slide while into before
 show whole long order confirm total images code codigo move new want need use
+from its where when it has
 """.split())
 
 

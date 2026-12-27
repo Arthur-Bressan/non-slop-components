@@ -93,3 +93,60 @@ and p95 at most 1500 bytes. Timings use nearest-rank p95 over one fresh CLI
 process per case and one in-process search with preloaded guides including
 serialization. The harness checks byte equality and reports one-based misses.
 Local load affects latency. No semantic or token comparison was performed.
+
+## Lexical evidence check
+
+The optional search folds `ícones` and `legendas` into `icons` and `labels`,
+and `basket` into `cart`. Equivalent forms count once. Words such as `from`
+and `its` no longer supply distinctive evidence for a generic term like
+`tab` or `menu`. These are vocabulary choices for UI search. For example,
+`legendas` can also mean subtitles.
+
+On the exposed [24 public cases](https://github.com/Arthur-Bressan/non-slop-components/blob/3ccf5446a51a2009db76490efd605494795ecdb7/retrieval/public-diagnostic-v3.jsonl)
+from PR #26, Python 3.12.10 on Windows 11 produced the following results.
+Bytes include the entire UTF-8 CLI response and trailing newline.
+
+| Version | Top 3 | Correct abstentions | Eligibility violations | Total bytes | p95 | Max |
+| --- | --- | --- | --- | --- | --- | --- |
+| d8e5984 | 2/10 | 12/14 | 0 | 6307 | 746 | 1066 |
+| Vocabulary update | 3/10 | 13/14 | 0 | 5354 | 523 | 746 |
+
+Only four outputs changed. The search finds `shrink` for pub-01, keeps
+only `bag` for pub-04 and abstains for pub-05 and pub-23. Pub-05 still
+misses its target. Pub-20 still mistakes playing cards for a layered drawer.
+The five historical series retained the same IDs in order and response
+sizes, including the three replay misses. These exposed examples guided
+the change. They cannot measure generalization or model token savings.
+
+To reproduce, fetch the diagnostic once with
+`git fetch origin refs/pull/26/head` and ensure the pinned commit below
+is available. Run the historical benchmark above and this Python snippet
+from each checkout root (baseline `d8e598487bdb348cbc0ada3d280318892fb68564`
+and candidate). The snippet prints IDs and sizes, then hits and positives,
+correct abstentions and negatives, violations, total bytes, p95 and max.
+
+```python
+import json, math, subprocess, sys
+
+ref = "3ccf5446a51a2009db76490efd605494795ecdb7"
+raw = subprocess.check_output(["git", "show", ref + ":retrieval/public-diagnostic-v3.jsonl"])
+sizes, hits, abstentions, violations = [], [], [], []
+for line in raw.splitlines():
+    row = json.loads(line)
+    query = {key: row[key] for key in ("intent", "must")}
+    data = subprocess.check_output([sys.executable, "-B", "retrieval/search.py"],
+                                   input=json.dumps(query).encode())
+    answer = json.loads(data)
+    assert not answer["error"] and not answer["issues"]
+    ids = [card["id"] for card in answer["results"]]
+    if row["allowed"] is not None:
+        violations.extend(set(ids) - set(row["allowed"]))
+    if row["gold"] is None:
+        abstentions.append(not ids and bool(answer["abstain"]))
+    else:
+        hits.append(row["gold"] in ids[:3])
+    sizes.append(len(data))
+    print(row["id"], ids, len(data))
+print(sum(hits), len(hits), sum(abstentions), len(abstentions), len(violations),
+      sum(sizes), sorted(sizes)[math.ceil(.95 * len(sizes)) - 1], max(sizes))
+```

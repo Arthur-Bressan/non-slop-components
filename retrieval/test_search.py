@@ -14,6 +14,22 @@ class TestSearch(unittest.TestCase):
         self.cards = s.catalog()
         self.q = {"intent": "ação fixa", "must": {"surface": "app"}}
 
+    def test_function_words_do_not_confirm_generic_terms(self):
+        for text in ("Remove a tab from a can", "A menu and its prices"):
+            with self.subTest(text=text):
+                self.assertEqual(s.search(dict(intent=text, must={}), self.cards)["results"], [])
+
+    def test_basket_needs_cart_evidence(self):
+        self.assertFalse(s.search(dict(intent="When has it rained?", must={}), self.cards)["results"])
+        results = s.search(dict(intent="Basket items", must={}), self.cards)["results"]
+        self.assertIn("bag", [r["id"] for r in results])
+
+    def test_navigation_labels_in_portuguese(self):
+        for text in ("Ocultar legendas e manter ícones", "icones e legendas"):
+            with self.subTest(text=text):
+                results = s.search(dict(intent=text, must={}), self.cards)["results"]
+                self.assertEqual([r["id"] for r in results], ["shrink"])
+
     def test_sources(self):
         self.assertEqual(len(self.cards), 31)
         for c in self.cards.values():
