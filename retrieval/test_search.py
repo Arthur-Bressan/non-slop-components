@@ -62,6 +62,14 @@ class TestSearch(unittest.TestCase):
         self.assertEqual(s.lexical("it is", card), .999)
         self.assertEqual(s.lexical("where it is", card), 0)
 
+    def test_generic_alias_fragment_has_no_title_bonus(self):
+        text = "Recover space in a long list while keeping icons visible"
+        results = s.search(dict(intent=text, must={}), self.cards)["results"]
+        self.assertEqual([r["id"] for r in results], ["shrink", "variants"])
+        card = self.cards["shrink"]
+        with_long = dict(card, aliases=card["aliases"] + ["long press"])
+        self.assertEqual(s.lexical(text, card), s.lexical(text, with_long))
+
     def test_sources(self):
         self.assertEqual(len(self.cards), 31)
         for c in self.cards.values():

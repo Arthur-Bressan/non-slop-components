@@ -223,7 +223,8 @@ def lexical(intent, card):
         phrase = True
     if not phrase and ((hits | extra) <= GENERIC or len(hits | extra) < 2):
         return 0.0
-    return .99 * (len(hits) + .5 * len(extra)) / len(q)
+    # Generic fragments of names or aliases get no distinctive-term bonus.
+    return .495 * (len(hits | extra) + len(hits - GENERIC)) / len(q)
 
 
 def search(q, cards):
