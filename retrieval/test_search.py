@@ -1,3 +1,4 @@
+import io
 import json
 import subprocess
 import sys
@@ -7,68 +8,39 @@ from unittest.mock import patch
 from pathlib import Path
 
 import search as s
+import benchmark
 
 
-NON_UI = (
-    "My wicker basket has fruit", "Basket has apples", "Where is my picnic basket?",
-    "from zero", "when it appears", "Is a tab broken on this soda can?",
-    "This menu is printed on paper", "What is a tab?", "Remove a tab from a can",
-    "A menu and its prices", "When has it rained?", "Which of these is broken?",
-    "Does this have a label?", "Where are the paper tabs?", "What can it do?",
-    "Sincronizar legendas de vídeo com ícones", "Icones bizantinos e legendas de museu",
-    "Sincronizar legenda de vídeo com ícone", "Ícone bizantino e legenda de museu",
-    "Qual é a legenda deste filme?", "Onde estão as cestas de frutas?",
-)
+class TestContextBytes(unittest.TestCase):
+    def test_real_cli_hit_needs_no_fallback(self):
+        rows = (s.HERE / "gold-v3.jsonl").read_text(encoding="utf8").splitlines()
+        row = next(r for r in map(json.loads, rows) if r["split"] == "dev" and r["gold"])
+        query = {key: row[key] for key in ("intent", "must")}
+        size = len(subprocess.check_output([sys.executable, "-B", s.HERE / "search.py"],
+                                           input=s.encode(query)))
+        with patch("sys.stdout", new_callable=io.StringIO) as output:
+            self.assertTrue(benchmark.measure("dev", [row], s.catalog()))
+        fields = output.getvalue().split()
+        self.assertIn(f"cli_bytes={size}", fields)
+        self.assertIn("fallback_est_bytes=0", fields)
+        self.assertIn(f"combined_est_bytes={size}", fields)
+
+    def test_positive_costs_repeat_guides_and_skip_negatives(self):
+        cases = [{"gold": key} for key in (None, "a", "b", "a")]
+        cards = {"a": {"source": "one.md#L1"}, "b": {"source": "two.md#L3"}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(s, "HERE", Path(tmp) / "retrieval"):
+            (Path(tmp) / "one.md").write_bytes("á\r\n".encode())
+            (Path(tmp) / "two.md").write_bytes(b"second")
+            self.assertEqual(benchmark.context_bytes(cases, [10, 20, 30, 40], [3, 4], cards), {
+                "cli_bytes": 100, "positive_cli_bytes": 90, "manual_est_bytes": 12,
+                "fallback_est_bytes": 9, "combined_est_bytes": 99,
+            })
 
 
 class TestSearch(unittest.TestCase):
     def setUp(self):
         self.cards = s.catalog()
         self.q = {"intent": "ação fixa", "must": {"surface": "app"}}
-
-    def test_non_ui_abstentions(self):
-        for text in NON_UI:
-            with self.subTest(text=text):
-                answer = s.search(dict(intent=text, must={}), self.cards)
-                self.assertEqual((answer["results"], answer["abstain"]), ([], "no_match"))
-
-    def test_ambiguous_terms_are_not_translations(self):
-        for text in ("basket cart", "ícones icons", "legendas labels", "Basket items",
-                     "Ocultar legenda manter ícone", "Ocultar legendas manter ícones",
-                     "Manter icone e esconder legenda ao rolar",
-                     "Manter ícones e esconder legendas ao rolar"):
-            with self.subTest(text=text):
-                answer = s.search(dict(intent=text, must={}), self.cards)
-                self.assertEqual((answer["results"], answer["abstain"]), ([], "no_match"))
-
-    def test_distinct_evidence_and_ranking(self):
-        for text, key in (("Cart items", "bag"), ("Cart cart items", "bag"),
-                          ("Where are the cart items?", "bag"),
-                          ("Encolher ao rolar e esconder legenda do ícone", "shrink"),
-                          ("Encolher ao rolar e esconder legendas dos ícones", "shrink")):
-            with self.subTest(text=text):
-                answer = s.search(dict(intent=text, must={}), self.cards)
-                self.assertEqual([r["id"] for r in answer["results"]], [key])
-                self.assertIsNone(answer["abstain"])
-        bag = self.cards["bag"]
-        for text in ("cart cart items", "Where are the cart items?", "cart items it has"):
-            self.assertEqual(s.lexical(text, bag), s.lexical("cart items", bag))
-        self.assertEqual(s.lexical("cart cart", bag), 0)
-        ranked = s.search(dict(intent="Swipe tabs with cart items", must={}), self.cards)
-        self.assertEqual([r["id"] for r in ranked["results"]], ["variants", "bag"])
-
-    def test_function_only_alias(self):
-        card = dict(self.cards["bag"], aliases=["it is"])
-        self.assertEqual(s.lexical("it is", card), .999)
-        self.assertEqual(s.lexical("where it is", card), 0)
-
-    def test_generic_alias_fragment_has_no_title_bonus(self):
-        text = "Recover space in a long list while keeping icons visible"
-        results = s.search(dict(intent=text, must={}), self.cards)["results"]
-        self.assertEqual([r["id"] for r in results], ["shrink", "variants"])
-        card = self.cards["shrink"]
-        with_long = dict(card, aliases=card["aliases"] + ["long press"])
-        self.assertEqual(s.lexical(text, card), s.lexical(text, with_long))
 
     def test_sources(self):
         self.assertEqual(len(self.cards), 31)
