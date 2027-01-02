@@ -38,7 +38,7 @@ cp -r non-slop-components/skills/non-slop-components ~/.claude/skills/   # Claud
 cp -r non-slop-components/skills/non-slop-components ~/.agents/skills/    # Codex
 ```
 
-Após a instalação, peça ao agente para usar `non-slop-components` ao criar ou revisar uma tela. Confira se ele identifica os componentes existentes que considerou e relata o que realmente testou.
+Após a instalação, peça ao agente para usar `non-slop-components` ao criar ou revisar uma tela. Confira no relatório os componentes escolhidos, a origem de cada um e as larguras de tela testadas. As verificações não realizadas devem aparecer como `untested`.
 
 ## O que tem dentro
 
